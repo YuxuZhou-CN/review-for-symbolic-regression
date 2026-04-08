@@ -1,2 +1,155 @@
-# review-for-symbolic-regression
- A Review for Symbolic Regression
+<div align="center">
+
+# LLM for Symbolic Regression
+
+[![Awesome](https://img.shields.io/badge/Awesome-0066CC?style=for-the-badge&logo=awesome-lists&logoColor=white)](https://github.com/sindresorhus/awesome)
+[![License](https://img.shields.io/badge/License-Apache%202.0-red?style=for-the-badge&logo=apache&logoColor=white)](http://www.apache.org/licenses/LICENSE-2.0)
+
+</div>
+
+## 目录
+
+- [传统的符号回归](#传统的符号回归)
+- [大模型增强先验](#大模型增强先验)
+- [大模型改进搜索算法](#大模型改进搜索算法)
+- [大模型调用外部工具](#大模型调用外部工具)
+- [基于大模型的符号回归测试基准](#基于大模型的符号回归测试基准)
+- [基于大模型的符号回归的应用](#基于大模型的符号回归的应用)
+
+---
+
+## 传统的符号回归
+
+| 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
+| --- | --- | --- | --- | --- | --- |
+| - | - | - | - | - | - |
+
+---
+
+## 大模型增强先验
+
+| 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
+| --- | --- | --- | --- | --- | --- |
+| - | - | - | - | - | - |
+
+---
+
+## 大模型改进搜索算法
+
+| 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
+| --- | --- | --- | --- | --- | --- |
+| - | - | - | - | - | - |
+
+---
+
+## 大模型调用外部工具
+
+| 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
+| --- | --- | --- | --- | --- | --- |
+| - | - | - | - | - | - |
+
+---
+
+## 基于大模型的符号回归测试基准
+
+| 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
+| --- | --- | --- | --- | --- | --- |
+| - | - | - | - | - | - |
+
+---
+
+## 基于大模型的符号回归的应用
+
+| 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
+| --- | --- | --- | --- | --- | --- |
+| - | - | - | - | - | - |
+
+---
+
+## 仓库结构
+
+```text
+review-for-symbolic-regression/
+├── image/              # 存放论文相关的图片、图表等
+├── paper/              # 论文摘要
+├── Example.md          # 论文摘要的撰写范例
+└── README.md           # 本说明文件
+```
+
+---
+
+## 如何贡献
+
+我们鼓励所有成员积极贡献自己阅读的论文摘要，请严格遵循以下步骤：
+
+### 1. Fork & Clone
+
+Fork 本仓库到你的 GitHub 账户，然后克隆到本地。
+
+```
+git clone https://github.com/你的用户名/review-for-symbolic-regression.git && cd review-for-symbolic-regression
+```
+
+### 2. 添加原始仓库为 upstream
+
+```
+git remote add upstream https://github.com/你的用户名/review-for-symbolic-regression.git
+```
+
+### 3. 每次准备撰写新摘要前，请先同步主分支并创建一个独立分支
+
+a) 切换回主分支并拉取上游最新代码
+
+```
+git checkout main
+git pull upstream main
+```
+
+b) 创建并切换到一个新分支 (分支名建议反映论文内容)
+
+```
+git checkout -b 分支名
+```
+
+### 4. 命名规范
+
+`paper/` 下的文件名请严格按照以下格式命名：
+
+```
+[方向]-[会议/期刊名]-[年份]-[论文名(完整的名字而不是缩写)].md
+```
+
+示例: `LLM-S-NeurIPS-2023-Symbolic-Regression-with-LLM.md`
+
+研究方向请参考本 README.md 中的分类，倘若是其中没有的，请手动添加，并在命名时使用新增的方向名称。
+
+`image/` 下的文件命名为 `[年]-[月]-[日]-[编号]-[姓名缩写].png`
+
+示例：`2024010101mmh.png`
+
+### 5. 填写内容
+
+参照 Example.md 中的模板，填写论文的各项信息，确保内容精炼、准确。
+
+### 6. 修改 README.md
+
+参照 README.md 中的表格，增加新论文的链接、摘要和代码。
+
+### 7. 提交、同步与推送
+
+1) 暂存并提交本地更改
+
+```
+git add .
+git commit -m "你的提交信息，例如：Add summary for [论文名]"
+```
+
+2) 推送当前功能分支到你个人的 GitHub (origin)
+
+```
+git push origin 分支名
+```
+
+### 8. 发起 Pull Request
+
+向本仓库的主分支发起一个 Pull Request (PR)，并等待审核合并。
