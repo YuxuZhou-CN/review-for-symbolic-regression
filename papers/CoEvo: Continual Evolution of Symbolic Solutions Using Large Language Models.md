@@ -1,10 +1,11 @@
 
-# [搜索算法]-[AAAI]-[2026]-[CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models]
+# [大模型改进搜索算法]-[AAAI]-[2026]-[CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models]
 
 
 *论文下载地址（可选）：[http://arxiv.org/abs/2412.18890](http://arxiv.org/abs/2412.18890)
 
 *代码是否开源：是  [https://github.com/pgg3/CoEvo](https://github.com/pgg3/CoEvo)
+
 ## 一句话总结内容
 > 本文提出 CoEvo 框架，将 LLM 与进化搜索相结合，通过动态知识库持续总结、聚类和复用优质解的“想法”，并在自然语言、LaTeX 和代码三种表示空间中同时搜索，实现符号解（如数学方程）的开放式持续演化。
 
