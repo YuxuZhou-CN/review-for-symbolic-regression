@@ -1,5 +1,6 @@
 import re
 import os
+import argparse
 from pathlib import Path
 from typing import Optional
 
@@ -258,6 +259,57 @@ def insert_paper_into_readme(readme_path: Path, metadata: dict) -> bool:
     return True
 
 
+def scan_and_update_all(force: bool = False, check_only: bool = False):
+    """扫描 papers/ 目录所有 .md 文件并处理
+
+    对每个文件调用 parse_paper
+    查重（除非 force）
+    如果 check_only=True，只打印不写入
+    返回添加数量和跳过数量
+    """
+    if not PAPER_DIR.exists():
+        print(f"目录不存在: {PAPER_DIR}")
+        return 0, 0
+
+    md_files = list(PAPER_DIR.glob("*.md"))
+    if not md_files:
+        print(f"目录为空: {PAPER_DIR}")
+        return 0, 0
+
+    added = 0
+    skipped = 0
+
+    for paper_path in md_files:
+        try:
+            metadata = parse_paper(paper_path)
+            if metadata is None:
+                print(f"解析失败: {paper_path.name}")
+                skipped += 1
+                continue
+
+            # 查重（除非 force）
+            if not force:
+                existing_titles = extract_existing_papers_from_readme(README_PATH)
+                if check_duplicate(metadata["title"], existing_titles):
+                    print(f"论文已存在，跳过: {metadata['title']}")
+                    skipped += 1
+                    continue
+
+            if check_only:
+                print(f"[CHECK] 会添加: {metadata['title']}")
+            else:
+                insert_paper_into_readme(README_PATH, metadata)
+                print(f"成功插入论文: {metadata['title']}")
+                added += 1
+
+        except Exception as e:
+            print(f"处理失败 {paper_path.name}: {e}")
+            skipped += 1
+
+    print(f"\n汇总: 添加 {added} 篇, 跳过 {skipped} 篇")
+    return added, skipped
+
+
 def update_readme(paper_path: Path, force: bool = False) -> bool:
     """主更新函数
 
@@ -301,7 +353,8 @@ def test_parse_paper():
     print(f"解析结果: {result}")
 
 
-if __name__ == "__main__":
+def run_tests():
+    """运行测试用例"""
     test_parse_paper()
 
     # Task 2: 测试查重功能
@@ -313,3 +366,34 @@ if __name__ == "__main__":
         print("查重测试通过")
 
     test_duplicate_check()
+
+
+def main():
+    parser = argparse.ArgumentParser(description="更新 README.md 论文表格")
+    parser.add_argument("--paper", "-p", help="指定单个论文文件路径")
+    parser.add_argument("--all", "-a", action="store_true", help="扫描 papers/ 目录处理所有论文")
+    parser.add_argument("--force", "-f", action="store_true", help="强制覆盖已存在的论文")
+    parser.add_argument("--check", "-c", action="store_true", help="仅检查，不写入")
+
+    args = parser.parse_args()
+
+    if args.paper:
+        paper_path = Path(args.paper)
+        if not paper_path.exists():
+            print(f"错误: 文件不存在 {paper_path}")
+            return
+        metadata = parse_paper(paper_path)
+        if metadata:
+            print(f"论文信息:\n{metadata}")
+    elif args.all:
+        scan_and_update_all(force=args.force, check_only=args.check)
+    else:
+        parser.print_help()
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) == 1:
+        run_tests()
+    else:
+        main()
