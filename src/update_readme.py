@@ -139,6 +139,47 @@ def parse_paper(paper_path: Path) -> Optional[dict]:
     return result
 
 
+def extract_existing_papers_from_readme(readme_path: Path) -> set:
+    """从 README.md 表格中提取已存在的论文标题
+
+    匹配表格中的论文链接格式: [[论文名]](papers/xxx.md)
+    返回论文标题的集合
+    """
+    if not readme_path.exists():
+        return set()
+
+    with open(readme_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+
+    # 匹配 [[论文名]](papers/xxx.md) 格式
+    pattern = re.compile(r'\[\[([^\]]+)\]\]\(papers/[^\)]+\.md\)')
+    matches = pattern.findall(content)
+    return set(matches)
+
+
+def check_duplicate(title: str, existing_titles: set) -> bool:
+    """检查论文是否重复
+
+    精确匹配优先（忽略大小写）
+    然后检查包含关系（A in B or B in A）
+    返回 True 表示重复，False 表示不重复
+    """
+    title_lower = title.lower()
+
+    # 精确匹配（忽略大小写）
+    for existing in existing_titles:
+        if title_lower == existing.lower():
+            return True
+
+    # 包含关系检查
+    for existing in existing_titles:
+        existing_lower = existing.lower()
+        if title_lower in existing_lower or existing_lower in title_lower:
+            return True
+
+    return False
+
+
 def test_parse_paper():
     paper_path = PAPER_DIR / "CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models.md"
     assert paper_path.exists(), f"测试文件不存在: {paper_path}"
@@ -153,3 +194,13 @@ def test_parse_paper():
 
 if __name__ == "__main__":
     test_parse_paper()
+
+    # Task 2: 测试查重功能
+    def test_duplicate_check():
+        existing = {"CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models"}
+        assert check_duplicate("CoEvo", existing) == True
+        assert check_duplicate("CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models", existing) == True
+        assert check_duplicate("Different Paper", existing) == False
+        print("查重测试通过")
+
+    test_duplicate_check()
