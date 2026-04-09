@@ -269,7 +269,7 @@ def scan_and_update_all(force: bool = False, check_only: bool = False):
     """
     if not PAPER_DIR.exists():
         print(f"目录不存在: {PAPER_DIR}")
-        return 0, 0
+        return -1, 0
 
     md_files = list(PAPER_DIR.glob("*.md"))
     if not md_files:
@@ -381,13 +381,16 @@ def main():
         paper_path = Path(args.paper)
         if not paper_path.exists():
             print(f"错误: 文件不存在 {paper_path}")
-            return
-        metadata = parse_paper(paper_path)
-        if metadata:
-            print(f"论文信息:\n{metadata}")
+            sys.exit(1)
+        update_readme(paper_path, force=args.force)
     elif args.all:
+        if args.check:
+            print("警告: --check 仅在 --all 模式下生效")
         scan_and_update_all(force=args.force, check_only=args.check)
     else:
+        if args.check:
+            print("错误: --check 需要配合 --all 使用")
+            sys.exit(1)
         parser.print_help()
 
 
