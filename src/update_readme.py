@@ -382,11 +382,15 @@ def main():
         if not paper_path.exists():
             print(f"错误: 文件不存在 {paper_path}")
             sys.exit(1)
-        update_readme(paper_path, force=args.force)
+        if not update_readme(paper_path, force=args.force):
+            sys.exit(1)
     elif args.all:
         if args.check:
             print("警告: --check 仅在 --all 模式下生效")
-        scan_and_update_all(force=args.force, check_only=args.check)
+            return
+        result = scan_and_update_all(force=args.force, check_only=args.check)
+        if result == (-1, 0):
+            sys.exit(1)
     else:
         if args.check:
             print("错误: --check 需要配合 --all 使用")
