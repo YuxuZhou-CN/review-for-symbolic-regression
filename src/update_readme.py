@@ -3,6 +3,7 @@ import os
 import argparse
 from pathlib import Path
 from typing import Optional
+import sys
 
 PAPER_DIR = Path("papers")
 README_PATH = Path("README.md")
@@ -399,7 +400,6 @@ def main():
 
 
 if __name__ == "__main__":
-    import sys
     if len(sys.argv) == 1:
         run_tests()
     else:
