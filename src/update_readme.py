@@ -70,7 +70,7 @@ def parse_paper_title_line(content: str) -> Optional[dict]:
     return None
 
 
-def extract_paper_content(paper_path: Path) -> dict:
+def extract_paper_content(content: str) -> dict:
     """从论文内容提取: 论文下载地址、代码链接、一句话总结内容"""
     result = {
         "paper_url": None,
@@ -78,16 +78,6 @@ def extract_paper_content(paper_path: Path) -> dict:
         "code_url": None,
         "summary": None
     }
-
-    try:
-        with open(paper_path, 'r', encoding='utf-8') as f:
-            content = f.read()
-    except FileNotFoundError:
-        raise FileNotFoundError(f"论文文件未找到: {paper_path}")
-    except PermissionError:
-        raise PermissionError(f"无权限读取论文文件: {paper_path}")
-    except Exception as e:
-        raise RuntimeError(f"读取论文文件失败 {paper_path}: {e}")
 
     # 提取论文下载地址
     arxiv_match = re.search(r'\*论文下载地址（可选）：\[([^\]]+)\]\(([^)]+)\)', content)
@@ -130,7 +120,7 @@ def parse_paper(paper_path: Path) -> Optional[dict]:
     if filename_info is None:
         return None
 
-    content_info = extract_paper_content(paper_path)
+    content_info = extract_paper_content(content)
 
     # Only set filename if not already present in filename_info
     result = {**filename_info, **content_info}
@@ -178,6 +168,125 @@ def check_duplicate(title: str, existing_titles: set) -> bool:
             return True
 
     return False
+
+
+def build_table_row(metadata: dict) -> str:
+    """构建 Markdown 表格行
+
+    格式: | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
+    """
+    year = metadata.get("year", "-")
+    venue = metadata.get("venue", "-")
+    title = metadata.get("title", "-")
+    paper_url = metadata.get("paper_url")
+    summary = metadata.get("summary", "-")
+    code_url = metadata.get("code_url")
+
+    # 构建论文链接
+    filename = metadata.get("filename", "")
+    if filename:
+        # 转义 title 中的 [ 和 ] 以避免破坏 Markdown 链接格式
+        escaped_title = title.replace('[', '\\[').replace(']', '\\]')
+        paper_link = f"[[{escaped_title}]](papers/{filename})"
+    else:
+        paper_link = title
+
+    # 构建链接列
+    if paper_url:
+        link_cell = f"[论文]({paper_url})"
+    else:
+        link_cell = "-"
+
+    # 构建代码列
+    if code_url:
+        code_cell = f"[代码]({code_url})"
+    else:
+        code_cell = "-"
+
+    return f"| {year} | {venue} | {paper_link} | {link_cell} | {summary} | {code_cell} |"
+
+
+def insert_paper_into_readme(readme_path: Path, metadata: dict) -> bool:
+    """将论文插入到 README.md 对应章节的表格中
+
+    根据 metadata["direction"] 找到对应章节
+    在表格分隔符 | --- | 之后插入新行
+    返回 True 表示成功
+
+    注意: 此函数非线程安全，并发调用可能导致文件损坏。
+    如需并发使用，建议使用文件锁或其他同步机制。
+    """
+    if not readme_path.exists():
+        raise FileNotFoundError(f"README 文件未找到: {readme_path}")
+
+    with open(readme_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+
+    direction = metadata.get("direction")
+    if not direction:
+        raise ValueError("metadata 中缺少 direction 字段")
+
+    # 查找对应章节
+    section_pattern = re.compile(rf"## {re.escape(direction)}(?:\n|$)")
+    section_match = section_pattern.search(content)
+
+    if not section_match:
+        raise ValueError(f"未找到对应章节: {direction}")
+
+    section_start = section_match.end()
+
+    # 在章节中查找表格分隔符 | --- | 的位置
+    separator_pattern = re.compile(r"\| --- \|")
+    separator_match = separator_pattern.search(content, section_start)
+
+    if not separator_match:
+        raise ValueError(f"章节 {direction} 中未找到表格分隔符")
+
+    # 在分隔符之后插入新行
+    insert_pos = separator_match.end()
+    new_row = "\n" + build_table_row(metadata)
+
+    # 确保插入位置后有换行分隔后续内容
+    if insert_pos < len(content) and content[insert_pos] != '\n':
+        new_row = new_row + "\n"
+
+    updated_content = content[:insert_pos] + new_row + content[insert_pos:]
+
+    with open(readme_path, 'w', encoding='utf-8') as f:
+        f.write(updated_content)
+
+    return True
+
+
+def update_readme(paper_path: Path, force: bool = False) -> bool:
+    """主更新函数
+
+    调用 parse_paper 解析论文
+    调用查重功能（如果 not force）
+    调用 insert_paper_into_readme 插入
+    返回是否成功
+    """
+    # 解析论文
+    metadata = parse_paper(paper_path)
+    if metadata is None:
+        print(f"解析论文失败: {paper_path}")
+        return False
+
+    # 查重（如果 not force）
+    if not force:
+        existing_titles = extract_existing_papers_from_readme(README_PATH)
+        if check_duplicate(metadata["title"], existing_titles):
+            print(f"论文已存在，跳过: {metadata['title']}")
+            return False
+
+    # 插入到 README
+    try:
+        insert_paper_into_readme(README_PATH, metadata)
+        print(f"成功插入论文: {metadata['title']}")
+        return True
+    except Exception as e:
+        print(f"插入论文失败: {e}")
+        return False
 
 
 def test_parse_paper():
