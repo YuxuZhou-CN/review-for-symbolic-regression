@@ -30,6 +30,7 @@
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
 | --- | --- | --- | --- | --- | --- |
+| 2026 | AAAI | CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models | [论文](http://arxiv.org/abs/2412.18890) | [笔记](papers/CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models.md) | [代码](https://github.com/pgg3/CoEvo) |
 | - | - | - | - | - | - |
 
 ---
@@ -38,6 +39,7 @@
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
 | --- | --- | --- | --- | --- | --- |
+| 2026 | AAAI | CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models | [论文](http://arxiv.org/abs/2412.18890) | [笔记](papers/CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models.md) | [代码](https://github.com/pgg3/CoEvo) |
 | - | - | - | - | - | - |
 
 ---
@@ -54,6 +56,7 @@
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
 | --- | --- | --- | --- | --- | --- |
+| 2025 | ICML | LLM-SRBench: A New Benchmark for Scientific Equation Discovery with Large Language Models | [论文](http://arxiv.org/abs/2504.10415) | [笔记](papers/LLM-SRBench-A-New-Benchmark-for-Scientific-Equation-Discovery-with-Large-Language-Models.md) | [代码](https://huggingface.co/datasets/nnheui/llm-srbench) |
 | - | - | - | - | - | - |
 
 ---
@@ -74,6 +77,45 @@ review-for-symbolic-regression/
 ├── paper/              # 论文摘要
 ├── Example.md          # 论文摘要的撰写范例
 └── README.md           # 本说明文件
+```
+
+---
+
+## 工具使用
+
+本项目提供 `main.py` 脚本用于自动解析论文文件并更新 README.md 表格。
+
+### 环境要求
+
+```bash
+pip install -r requirements.txt
+# 或使用 uv
+uv sync
+```
+
+### 命令行参数
+
+| 参数 | 说明 |
+| --- | --- |
+| `--all`, `-a` | 扫描 `papers/` 目录，处理所有论文文件 |
+| `--paper`, `-p` | 指定单个论文文件路径 |
+| `--force`, `-f` | 强制覆盖已存在的论文条目（跳过查重） |
+| `--check`, `-c` | 仅检查，不写入文件（仅在 `--all` 模式下生效） |
+
+### 使用示例
+
+```bash
+# 处理单篇论文
+uv run main.py --paper papers/CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models.md
+
+# 扫描并处理 papers/ 目录下所有论文
+uv run main.py --all
+
+# 检查 papers/ 目录下有哪些论文会被添加（不写入）
+uv run main.py --all --check
+
+# 强制覆盖已存在的论文
+uv run main.py --all --force
 ```
 
 ---
@@ -122,6 +164,8 @@ git checkout -b 分支名
 示例: `LLM-S-NeurIPS-2023-Symbolic-Regression-with-LLM.md`
 
 研究方向请参考本 README.md 中的分类，倘若是其中没有的，请手动添加，并在命名时使用新增的方向名称。
+
+论文正文第一行的标题格式同样支持多个方向，写法为 `[方向1｜方向2]-[会议/期刊名]-[年份]-[论文名]`。
 
 `image/` 下的文件命名为 `[年]-[月]-[日]-[编号]-[姓名缩写].png`
 

@@ -1,1 +1,5 @@
 .vscode/*
+.venv/
+.claude
+.python-version
+uv.lock

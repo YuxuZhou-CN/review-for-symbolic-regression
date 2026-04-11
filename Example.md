@@ -1,9 +1,9 @@
-# [方向（例如记忆、说服等）]-[会议/期刊名]-[年份]-[论文名]
-*论文下载地址（可选）：[https://arxiv.org/](https://arxiv.org/)*
+# [方向1｜方向2]-[会议/期刊名]-[年份]-[论文名]
+> 一篇论文可以属于多个方向，多个方向之间使用中文竖线 `｜` 分割。
+*论文下载地址：[https://arxiv.org/](https://arxiv.org/)*
 
-*代码是否开源：是/否 [https://github.com/](https://github.com/)*
+*代码是否开源：[https://github.com/](https://github.com/)*
 
-*分享人：XXX*
 
 ## 一句话总结内容
 > 用一句话总结文章的主要内容
