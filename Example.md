@@ -1,9 +1,19 @@
-# [方向（例如记忆、说服等）]-[会议/期刊名]-[年份]-[论文名]
-*论文下载地址（可选）：[https://arxiv.org/](https://arxiv.org/)*
+# [方向1｜方向2]-[会议/期刊名]-[年份]-[论文名]
 
-*代码是否开源：是/否 [https://github.com/](https://github.com/)*
+> 一篇论文可以属于多个方向，多个方向之间使用中文竖线 `｜` 分割。
+> [传统的符号回归]
+> [大模型增强先验]
+> [大模型改进搜索算法]
+> [大模型调用外部工具]
+> [基于大模型的符号回归测试基准]
+> [基于大模型的符号回归的应用]
+> 方向必须为上述分类之一，且必须包含"大模型"或"符号回归"，以便于后续统计和分类。
+> 例子：# [基于大模型的符号回归测试基准]-[ICML]-[2025]-[LLM-SRBench: A New Benchmark for Scientific Equation Discovery with Large Language Models]
 
-*分享人：XXX*
+*论文下载地址：[https://arxiv.org/](https://arxiv.org/)*
+
+*代码是否开源：[https://github.com/](https://github.com/)*
+
 
 ## 一句话总结内容
 > 用一句话总结文章的主要内容

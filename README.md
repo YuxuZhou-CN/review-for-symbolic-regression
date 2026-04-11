@@ -30,6 +30,7 @@
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
 | --- | --- | --- | --- | --- | --- |
+| 2026 | AAAI | CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models | [论文](http://arxiv.org/abs/2412.18890) | [笔记](papers/[大模型改进搜索算法｜大模型增强先验]-[AAAI]-[2026]-[CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models].md) | [代码](https://github.com/pgg3/CoEvo) |
 | - | - | - | - | - | - |
 
 ---
@@ -37,10 +38,11 @@
 ## 大模型改进搜索算法
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
-| --- |
-| 2026 | AAAI | [[CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models]](papers/CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models.md) | [论文](http://arxiv.org/abs/2412.18890) | 本文提出 CoEvo 框架，将 LLM 与进化搜索相结合，通过动态知识库持续总结、聚类和复用优质解的“想法”，并在自然语言、LaTeX 和代码三种表示空间中同时搜索，实现符号解（如数学方程）的开放式持续演化。 | [代码](https://github.com/pgg3/CoEvo) |
-| 2026 | AAAI | [[CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models]](papers/CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models.md) | [论文](http://arxiv.org/abs/2412.18890) | 本文提出 CoEvo 框架，将 LLM 与进化搜索相结合，通过动态知识库持续总结、聚类和复用优质解的“想法”，并在自然语言、LaTeX 和代码三种表示空间中同时搜索，实现符号解（如数学方程）的开放式持续演化。 | [代码](https://github.com/pgg3/CoEvo) |
- --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
+| 2025 | Arxiv | DrSR-LLM-based-Scientific-Equation-Discovery-with-Dual-Reasoning-from-Data-and-Experience | [论文](https://arxiv.org/abs/2506.04282) | [笔记](papers/[大模型改进搜索算法]-[Arxiv]-[2025]-[DrSR-LLM-based-Scientific-Equation-Discovery-with-Dual-Reasoning-from-Data-and-Experience].md) | [代码](https://github.com/) |
+| 2025 | ICLR | LLM-SR-Scientific-Equation-Discovery-via-Programming-with-Large-Language-Models | [论文](https://arxiv.org/abs/2404.18400) | [笔记](papers/[大模型改进搜索算法]-[ICLR]-[2025]-[LLM-SR-Scientific-Equation-Discovery-via-Programming-with-Large-Language-Models].md) | [代码](https://github.com/deep-symbolic-mathematics/LLM-SR) |
+| 2026 | AAAI | CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models | [论文](http://arxiv.org/abs/2412.18890) | [笔记](papers/[大模型改进搜索算法｜大模型增强先验]-[AAAI]-[2026]-[CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models].md) | [代码](https://github.com/pgg3/CoEvo) |
+| 2024 | NeurIPS | LaSR-Symbolic-Regression-with-a-Learned-Concept-Library | [论文](https://arxiv.org/abs/2409.09359) | [笔记](papers/[大模型改进搜索算法]-[NeurIPS]-[2024]-[LaSR-Symbolic-Regression-with-a-Learned-Concept-Library].md) | [代码](https://github.com/trishullab/LibraryAugmentedSymbolicRegression.jl.git) |
 | - | - | - | - | - | - |
 
 ---
@@ -57,6 +59,7 @@
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
 | --- | --- | --- | --- | --- | --- |
+| 2025 | ICML | LLM-SRBench-A-New-Benchmark-for-Scientific-Equation-Discovery-with-Large-Language-Models | [论文](http://arxiv.org/abs/2504.10415) | [笔记](papers/[基于大模型的符号回归测试基准]-[ICML]-[2025]-[LLM-SRBench-A-New-Benchmark-for-Scientific-Equation-Discovery-with-Large-Language-Models].md) | [代码](https://huggingface.co/datasets/nnheui/llm-srbench) |
 | - | - | - | - | - | - |
 
 ---
@@ -78,6 +81,76 @@ review-for-symbolic-regression/
 ├── Example.md          # 论文摘要的撰写范例
 └── README.md           # 本说明文件
 ```
+
+---
+
+## 工具使用
+
+本项目提供 `main.py` 脚本用于自动解析论文文件并更新 README.md 表格。
+
+### 环境要求
+
+```bash
+pip install -r requirements.txt
+# 或使用 uv
+uv sync
+```
+
+### 命令行参数
+
+| 参数 | 说明 |
+| --- | --- |
+| `--all`, `-a` | 扫描 `papers/` 目录，处理所有论文文件 |
+| `--paper`, `-p` | 指定单个论文文件路径 |
+| `--force`, `-f` | 强制覆盖已存在的论文条目（先删除旧条目再插入新条目） |
+| `--check`, `-c` | 仅检查，不写入文件（仅在 `--all` 模式下生效） |
+| `--rename`, `-r` | 重命名 `papers/` 目录下所有 `.md` 文件为标准格式 |
+| `--dry-run`, `-n` | 预览重命名结果，不实际执行（需配合 `--rename` 使用） |
+
+### 使用示例
+
+```bash
+# ========== 论文添加与更新 ==========
+
+# 添加单篇论文（自动跳过已存在的）
+uv run main.py --paper "papers/[方向]-[会议]-[年份]-[论文名].md"
+
+# 更新已存在的论文（使用 --force 先删旧再插新）
+uv run main.py --paper "papers/[方向]-[会议]-[年份]-[论文名].md" --force
+
+# 扫描并处理 papers/ 目录下所有论文（自动跳过已存在的）
+uv run main.py --all
+
+# 检查 papers/ 目录下有哪些论文会被添加（不写入）
+uv run main.py --all --check
+
+# 强制重新添加所有论文（会删除旧条目后重新插入，用于更新修改过的论文）
+uv run main.py --all --force
+
+# ========== 文件重命名 ==========
+
+# 预览要重命名的文件（不会实际执行）
+uv run main.py --rename --dry-run
+
+# 将 papers/ 目录下所有文件重命名为标准格式
+# 格式：[方向]-[会议/期刊名]-[年份]-[论文名].md
+# 多方向用 ｜ 分隔，如：[方向1｜方向2]-[会议]-[年份]-[论文名].md
+uv run main.py --rename
+
+# 强制重命名（包括已是标准格式的文件）
+uv run main.py --rename --force
+```
+
+### 文件命名规范
+
+文件名格式：`[方向]-[会议/期刊名]-[年份]-[论文名].md`
+
+示例：
+
+- 单方向：`[搜索算法]-[NeurIPS]-[2024]-[LaSR-Symbolic-Regression-with-a-Learned-Concept-Library].md`
+- 多方向：`[搜索算法｜增强先验]-[AAAI]-[2026]-[CoEvo-Continual-Evolution-of-Symbolic-Solutions].md`
+
+方向请使用 README.md 表格中的分类，多个方向用 `｜` 分隔。
 
 ---
 
@@ -125,6 +198,8 @@ git checkout -b 分支名
 示例: `LLM-S-NeurIPS-2023-Symbolic-Regression-with-LLM.md`
 
 研究方向请参考本 README.md 中的分类，倘若是其中没有的，请手动添加，并在命名时使用新增的方向名称。
+
+论文正文第一行的标题格式同样支持多个方向，写法为 `[方向1｜方向2]-[会议/期刊名]-[年份]-[论文名]`。
 
 `image/` 下的文件命名为 `[年]-[月]-[日]-[编号]-[姓名缩写].png`
 
