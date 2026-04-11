@@ -30,7 +30,7 @@
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
 | --- | --- | --- | --- | --- | --- |
-| 2026 | AAAI | CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models | [论文](http://arxiv.org/abs/2412.18890) | [笔记](papers/CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models.md) | [代码](https://github.com/pgg3/CoEvo) |
+| 2026 | AAAI | CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models | [论文](http://arxiv.org/abs/2412.18890) | [笔记](papers/[大模型改进搜索算法｜大模型增强先验]-[AAAI]-[2026]-[CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models].md) | [代码](https://github.com/pgg3/CoEvo) |
 | - | - | - | - | - | - |
 
 ---
@@ -39,7 +39,10 @@
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
 | --- | --- | --- | --- | --- | --- |
-| 2026 | AAAI | CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models | [论文](http://arxiv.org/abs/2412.18890) | [笔记](papers/CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models.md) | [代码](https://github.com/pgg3/CoEvo) |
+| 2025 | Arxiv | DrSR-LLM-based-Scientific-Equation-Discovery-with-Dual-Reasoning-from-Data-and-Experience | [论文](https://arxiv.org/abs/2506.04282) | [笔记](papers/[大模型改进搜索算法]-[Arxiv]-[2025]-[DrSR-LLM-based-Scientific-Equation-Discovery-with-Dual-Reasoning-from-Data-and-Experience].md) | [代码](https://github.com/) |
+| 2025 | ICLR | LLM-SR-Scientific-Equation-Discovery-via-Programming-with-Large-Language-Models | [论文](https://arxiv.org/abs/2404.18400) | [笔记](papers/[大模型改进搜索算法]-[ICLR]-[2025]-[LLM-SR-Scientific-Equation-Discovery-via-Programming-with-Large-Language-Models].md) | [代码](https://github.com/deep-symbolic-mathematics/LLM-SR) |
+| 2026 | AAAI | CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models | [论文](http://arxiv.org/abs/2412.18890) | [笔记](papers/[大模型改进搜索算法｜大模型增强先验]-[AAAI]-[2026]-[CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models].md) | [代码](https://github.com/pgg3/CoEvo) |
+| 2024 | NeurIPS | LaSR-Symbolic-Regression-with-a-Learned-Concept-Library | [论文](https://arxiv.org/abs/2409.09359) | [笔记](papers/[大模型改进搜索算法]-[NeurIPS]-[2024]-[LaSR-Symbolic-Regression-with-a-Learned-Concept-Library].md) | [代码](https://github.com/trishullab/LibraryAugmentedSymbolicRegression.jl.git) |
 | - | - | - | - | - | - |
 
 ---
@@ -56,7 +59,7 @@
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
 | --- | --- | --- | --- | --- | --- |
-| 2025 | ICML | LLM-SRBench: A New Benchmark for Scientific Equation Discovery with Large Language Models | [论文](http://arxiv.org/abs/2504.10415) | [笔记](papers/LLM-SRBench-A-New-Benchmark-for-Scientific-Equation-Discovery-with-Large-Language-Models.md) | [代码](https://huggingface.co/datasets/nnheui/llm-srbench) |
+| 2025 | ICML | LLM-SRBench-A-New-Benchmark-for-Scientific-Equation-Discovery-with-Large-Language-Models | [论文](http://arxiv.org/abs/2504.10415) | [笔记](papers/[基于大模型的符号回归测试基准]-[ICML]-[2025]-[LLM-SRBench-A-New-Benchmark-for-Scientific-Equation-Discovery-with-Large-Language-Models].md) | [代码](https://huggingface.co/datasets/nnheui/llm-srbench) |
 | - | - | - | - | - | - |
 
 ---
