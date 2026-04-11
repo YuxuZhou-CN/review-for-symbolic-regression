@@ -1,5 +1,5 @@
 
-# [搜索算法]-[AAAI]-[2026]-[CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models]
+# [大模型改进搜索算法｜大模型增强先验]-[AAAI]-[2026]-[CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models]
 
 
 *论文下载地址（可选）：[http://arxiv.org/abs/2412.18890](http://arxiv.org/abs/2412.18890)
