@@ -102,24 +102,55 @@ uv sync
 | --- | --- |
 | `--all`, `-a` | 扫描 `papers/` 目录，处理所有论文文件 |
 | `--paper`, `-p` | 指定单个论文文件路径 |
-| `--force`, `-f` | 强制覆盖已存在的论文条目（跳过查重） |
+| `--force`, `-f` | 强制覆盖已存在的论文条目（先删除旧条目再插入新条目） |
 | `--check`, `-c` | 仅检查，不写入文件（仅在 `--all` 模式下生效） |
+| `--rename`, `-r` | 重命名 `papers/` 目录下所有 `.md` 文件为标准格式 |
+| `--dry-run`, `-n` | 预览重命名结果，不实际执行（需配合 `--rename` 使用） |
 
 ### 使用示例
 
 ```bash
-# 处理单篇论文
-uv run main.py --paper papers/CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models.md
+# ========== 论文添加与更新 ==========
 
-# 扫描并处理 papers/ 目录下所有论文
+# 添加单篇论文（自动跳过已存在的）
+uv run main.py --paper "papers/[方向]-[会议]-[年份]-[论文名].md"
+
+# 更新已存在的论文（使用 --force 先删旧再插新）
+uv run main.py --paper "papers/[方向]-[会议]-[年份]-[论文名].md" --force
+
+# 扫描并处理 papers/ 目录下所有论文（自动跳过已存在的）
 uv run main.py --all
 
 # 检查 papers/ 目录下有哪些论文会被添加（不写入）
 uv run main.py --all --check
 
-# 强制覆盖已存在的论文
+# 强制重新添加所有论文（会删除旧条目后重新插入，用于更新修改过的论文）
 uv run main.py --all --force
+
+# ========== 文件重命名 ==========
+
+# 预览要重命名的文件（不会实际执行）
+uv run main.py --rename --dry-run
+
+# 将 papers/ 目录下所有文件重命名为标准格式
+# 格式：[方向]-[会议/期刊名]-[年份]-[论文名].md
+# 多方向用 ｜ 分隔，如：[方向1｜方向2]-[会议]-[年份]-[论文名].md
+uv run main.py --rename
+
+# 强制重命名（包括已是标准格式的文件）
+uv run main.py --rename --force
 ```
+
+### 文件命名规范
+
+文件名格式：`[方向]-[会议/期刊名]-[年份]-[论文名].md`
+
+示例：
+
+- 单方向：`[搜索算法]-[NeurIPS]-[2024]-[LaSR-Symbolic-Regression-with-a-Learned-Concept-Library].md`
+- 多方向：`[搜索算法｜增强先验]-[AAAI]-[2026]-[CoEvo-Continual-Evolution-of-Symbolic-Solutions].md`
+
+方向请使用 README.md 表格中的分类，多个方向用 `｜` 分隔。
 
 ---
 
