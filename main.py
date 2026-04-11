@@ -88,25 +88,19 @@ def extract_paper_content(content: str) -> dict:
         "paper_url": None,
         "has_code": None,
         "code_url": None,
-        "summary": None
+        "summary": None,
     }
 
     # 提取论文下载地址
-    arxiv_match = re.search(r'\*论文下载地址（可选）：\[([^\]]+)\]\(([^)]+)\)', content)
+    arxiv_match = re.search(r'\*论文下载地址：\[([^\]]+)\]\(([^)]+)\)', content)
     if arxiv_match:
         result["paper_url"] = arxiv_match.group(2)
 
     # 提取代码链接
-    code_match = re.search(r'\*代码是否开源：(是|否)\s*\[([^\]]+)\]\(([^)]+)\)', content)
+    code_match = re.search(r'\*代码是否开源：\s*\[([^\]]+)\]\(([^)]+)\)', content)
     if code_match:
         result["has_code"] = code_match.group(1)
-        result["code_url"] = code_match.group(3)
-
-    # 提取一句话总结内容
-    summary_match = re.search(r'## 一句话总结内容\s*>?\s*(.+)', content)
-    if summary_match:
-        result["summary"] = summary_match.group(1).strip()
-
+        result["code_url"] = code_match.group(2)
     return result
 
 
@@ -144,8 +138,8 @@ def parse_paper(paper_path: Path) -> Optional[dict]:
 def extract_existing_papers_from_readme(readme_path: Path) -> set:
     """从 README.md 表格中提取已存在的论文标题
 
-    匹配表格中的论文链接格式: [[论文名]](papers/xxx.md)
-    返回论文标题的集合
+    匹配表格中的笔记链接格式: [笔记](papers/xxx.md)
+    返回论文文件名的集合
     """
     if not readme_path.exists():
         return set()
@@ -153,69 +147,55 @@ def extract_existing_papers_from_readme(readme_path: Path) -> set:
     with open(readme_path, 'r', encoding='utf-8') as f:
         content = f.read()
 
-    # 匹配 [[论文名]](papers/xxx.md) 格式
-    pattern = re.compile(r'\[\[([^\]]+)\]\]\(papers/[^\)]+\.md\)')
+    # 匹配 [笔记](papers/xxx.md) 格式，并补上 .md 后缀
+    pattern = re.compile(r'\[笔记\]\(papers/([^)]+)\.md\)')
     matches = pattern.findall(content)
-    return set(matches)
+    return set(f"{m}.md" for m in matches)
 
 
-def check_duplicate(title: str, existing_titles: set) -> bool:
+def check_duplicate(filename: str, existing_filenames: set) -> bool:
     """检查论文是否重复
 
-    精确匹配优先（忽略大小写）
-    然后检查包含关系（A in B or B in A）
+    精确匹配文件名
     返回 True 表示重复，False 表示不重复
     """
-    title_lower = title.lower()
-
-    # 精确匹配（忽略大小写）
-    for existing in existing_titles:
-        if title_lower == existing.lower():
-            return True
-
-    # 包含关系检查
-    for existing in existing_titles:
-        existing_lower = existing.lower()
-        if title_lower in existing_lower or existing_lower in title_lower:
-            return True
-
-    return False
+    return filename in existing_filenames
 
 
 def build_table_row(metadata: dict) -> str:
     """构建 Markdown 表格行
 
-    格式: | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
+    格式: | 年份 | 会议/期刊 | 论文名称 | 链接 | 摘要 | 代码 |
     """
     year = metadata.get("year", "-")
     venue = metadata.get("venue", "-")
     title = metadata.get("title", "-")
     paper_url = metadata.get("paper_url")
-    summary = metadata.get("summary", "-")
     code_url = metadata.get("code_url")
 
-    # 构建论文链接
-    filename = metadata.get("filename", "")
-    if filename:
-        # 转义 title 中的 [ 和 ] 以避免破坏 Markdown 链接格式
-        escaped_title = title.replace('[', '\\[').replace(']', '\\]')
-        paper_link = f"[[{escaped_title}]](papers/{filename})"
-    else:
-        paper_link = title
+    # 论文名称列 - 仅文本，不带链接
+    title_cell = title
 
-    # 构建链接列
+    # 链接列 - 论文原始链接
     if paper_url:
         link_cell = f"[论文]({paper_url})"
     else:
         link_cell = "-"
 
-    # 构建代码列
+    # 摘要列 - 指向论文笔记的链接
+    filename = metadata.get("filename", "")
+    if filename:
+        summary_cell = f"[笔记](papers/{filename})"
+    else:
+        summary_cell = "-"
+
+    # 代码列
     if code_url:
         code_cell = f"[代码]({code_url})"
     else:
         code_cell = "-"
 
-    return f"| {year} | {venue} | {paper_link} | {link_cell} | {summary} | {code_cell} |"
+    return f"| {year} | {venue} | {title_cell} | {link_cell} | {summary_cell} | {code_cell} |"
 
 
 def insert_paper_into_readme(readme_path: Path, metadata: dict) -> bool:
@@ -238,9 +218,13 @@ def insert_paper_into_readme(readme_path: Path, metadata: dict) -> bool:
     if not directions:
         raise ValueError("metadata 中缺少 direction 字段")
 
-    separator_pattern = re.compile(r"\| --- \|")
-    inserts = []
+    # 匹配完整的表格分隔符行，如 | --- | --- | --- | --- | --- |
+    # 使用 (?<=\n) 确保匹配的是新行开始的 separator
+    # 匹配: 换行 + | + 至少一个 ( --- |) 组合
+    separator_pattern = re.compile(r"(?<=\n)\|( --- \|)+")
+    new_row = "\n" + build_table_row(metadata)
 
+    # 逐个方向处理，每个方向插入后再处理下一个（避免位置偏移问题）
     for direction in directions:
         section_pattern = re.compile(rf"## {re.escape(direction)}(?:\n|$)")
         section_match = section_pattern.search(content)
@@ -254,19 +238,14 @@ def insert_paper_into_readme(readme_path: Path, metadata: dict) -> bool:
         if not separator_match:
             raise ValueError(f"章节 {direction} 中未找到表格分隔符")
 
-        inserts.append((separator_match.end(), direction))
-
-    new_row = "\n" + build_table_row(metadata)
-    updated_content = content
-
-    for insert_pos, _direction in sorted(inserts, reverse=True):
+        insert_pos = separator_match.end()
         row_text = new_row
-        if insert_pos < len(updated_content) and updated_content[insert_pos] != '\n':
+        if insert_pos < len(content) and content[insert_pos] != '\n':
             row_text = row_text + "\n"
-        updated_content = updated_content[:insert_pos] + row_text + updated_content[insert_pos:]
+        content = content[:insert_pos] + row_text + content[insert_pos:]
 
     with open(readme_path, 'w', encoding='utf-8') as f:
-        f.write(updated_content)
+        f.write(content)
 
     return True
 
@@ -302,7 +281,7 @@ def scan_and_update_all(force: bool = False, check_only: bool = False):
             # 查重（除非 force）
             if not force:
                 existing_titles = extract_existing_papers_from_readme(README_PATH)
-                if check_duplicate(metadata["title"], existing_titles):
+                if check_duplicate(metadata["filename"], existing_titles):
                     print(f"论文已存在，跳过: {metadata['title']}")
                     skipped += 1
                     continue
@@ -339,7 +318,7 @@ def update_readme(paper_path: Path, force: bool = False) -> bool:
     # 查重（如果 not force）
     if not force:
         existing_titles = extract_existing_papers_from_readme(README_PATH)
-        if check_duplicate(metadata["title"], existing_titles):
+        if check_duplicate(metadata["filename"], existing_titles):
             print(f"论文已存在，跳过: {metadata['title']}")
             return False
 
@@ -354,7 +333,7 @@ def update_readme(paper_path: Path, force: bool = False) -> bool:
 
 
 def test_parse_paper():
-    paper_path = PAPER_DIR / "CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models.md"
+    paper_path = PAPER_DIR / "CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models.md"
     assert paper_path.exists(), f"测试文件不存在: {paper_path}"
     result = parse_paper(paper_path)
     assert result is not None, "解析结果不应为空"
@@ -372,10 +351,9 @@ def run_tests():
 
     # Task 2: 测试查重功能
     def test_duplicate_check():
-        existing = {"CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models"}
-        assert check_duplicate("CoEvo", existing) == True
-        assert check_duplicate("CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models", existing) == True
-        assert check_duplicate("Different Paper", existing) == False
+        existing = {"CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models.md"}
+        assert check_duplicate("CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models.md", existing) == True
+        assert check_duplicate("Different-Paper.md", existing) == False
         print("查重测试通过")
 
     test_duplicate_check()
@@ -412,7 +390,5 @@ def main():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 1:
-        run_tests()
-    else:
-        main()
+    run_tests()
+    main()
