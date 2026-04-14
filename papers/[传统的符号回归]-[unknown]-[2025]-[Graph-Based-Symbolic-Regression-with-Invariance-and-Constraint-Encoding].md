@@ -1,6 +1,6 @@
-# [传统的符号回归]-[unknown]-[unknown]-[Graph-Based Symbolic Regression with Invariance and Constraint Encoding]
+# [传统的符号回归]-[unknown]-[2025]-[Graph-Based Symbolic Regression with Invariance and Constraint Encoding]
 
-*论文下载地址：[]()*
+*论文下载地址：[https://openreview.net/forum?id=JYB6wFcbky](https://openreview.net/forum?id=JYB6wFcbky)*
 
 *代码是否开源：[待确认](https://github.com/)*
 
@@ -14,7 +14,7 @@
 > 一个具体的创新例子体现在对常数拟合约束的处理上。传统方法如MCTS或遗传编程，通常将常数拟合这类需要完整表达式才能评估的约束作为事后奖励惩罚，导致搜索空间稀疏且效率低下。GSR通过其R-GCN编码器，在表达式图表示上学习并预测每个状态的先验概率和奖励值。在hnMCTS的采样过程中，这些预测值通过PUCB策略直接指导动作选择，使得算法在尚未生成完整表达式时就能避免可能违反常数拟合约束的搜索路径。例如，在搜索涉及物理常数的表达式时，R-GCN可以基于已生成的部分图结构，预测添加某个操作符可能导致后续难以拟合常数，从而降低其先验概率，引导搜索转向更可行的方向。这种将表达式级约束主动编码为神经先验的方法，避免了大量无效表达式的生成和评估，显著减少了计算开销并提高了找到有效解的速度。
 
 ## 框架图
-> ![framework](../images/your_figure.png)
+> ![framework](../images/Graph-based-SR-Invariance-constraint-encoding.png)
 
 **框架工作流描述**：
 

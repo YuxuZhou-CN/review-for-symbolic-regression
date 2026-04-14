@@ -2,7 +2,7 @@
 
 *论文下载地址：[https://doi.org/10.48550/arXiv.2305.01582](https://doi.org/10.48550/arXiv.2305.01582)*
 
-*代码是否开源：[待确认](https://github.com/)*
+*代码是否开源：[https://github.com/MilesCranmer/pysr_paper](https://github.com/)*
 
 ## 一句话总结内容
 > PySR是一个开源符号回归库，通过多群体进化算法和演化-简化-优化循环，旨在为科学发现提供可解释的符号模型。
@@ -14,7 +14,8 @@
 > PySR的一个创新点在于其演化-简化-优化循环，这在处理科学数据中的未知实常数时特别有效。例如，在发现物理定律时，方程往往包含像重力常数这样的未知实常数，传统符号回归方法可能难以优化这些常数。PySR在进化步骤后，会定期简化方程以避免冗余，然后使用BFGS等优化算法显式优化方程中的常数，这显著提高了发现包含实常数的准确方程的能力。这种集成优化步骤的方法，使得PySR能够更有效地从噪声数据中恢复出像开普勒第三定律这样的历史经验方程，而不仅仅是搜索离散的符号空间。
 
 ## 框架图
-> ![framework](../images/your_figure.png)
+> ![inner_loop](../images/pySR_inner_loop.png)
+> ![outer_loop](../images/pySR_outer_loop.png)
 
 **框架工作流描述**：
 

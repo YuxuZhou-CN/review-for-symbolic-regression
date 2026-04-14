@@ -22,6 +22,32 @@
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
 | --- | --- | --- | --- | --- | --- |
+| 2026 | unknown | Robust-Equation-Structure-Learning-with-Adaptive-Refinement | [论文](https://openreview.net/forum?id=z9TKJhLVKj) | [笔记](papers/[传统的符号回归]-[unknown]-[2026]-[Robust-Equation-Structure-Learning-with-Adaptive-Refinement].md) | [代码](https://github.com/Liyunlun/restart) |
+| 2025 | unknown | Graph-Based-Symbolic-Regression-with-Invariance-and-Constraint-Encoding | [论文](https://openreview.net/forum?id=JYB6wFcbky) | [笔记](papers/[传统的符号回归]-[unknown]-[2025]-[Graph-Based-Symbolic-Regression-with-Invariance-and-Constraint-Encoding].md) | [代码](https://github.com/) |
+| 2025 | unknown | Discovering-Symbolic-Partial-Differential-Equation-by-Abductive-Learning | [论文](https://openreview.net/forum?id=j6vywikodV) | [笔记](papers/[传统的符号回归]-[unknown]-[2025]-[Discovering-Symbolic-Partial-Differential-Equation-by-Abductive-Learning].md) | [代码](https://github.com/AbductiveLearning/ABL-PDE) |
+| 2023 | Sci.-Rep. | A-Computational-Framework-for-Physics-Informed-Symbolic-Regression-with-Straightforward-Integration-of-Domain-Knowledge | [论文](https://doi.org/10.1038/s41598-023-28328-2) | [笔记](papers/[传统的符号回归]-[Sci.-Rep.]-[2023]-[A-Computational-Framework-for-Physics-Informed-Symbolic-Regression-with-Straightforward-Integration-of-Domain-Knowledge].md) | [代码](https://github.com/) |
+| 2020 | Sci.-Adv. | AI-Feynman-A-Physics-Inspired-Method-for-Symbolic-Regression | [论文](https://doi.org/10.1126/sciadv.aay2631) | [笔记](papers/[传统的符号回归]-[Sci.-Adv.]-[2020]-[AI-Feynman-A-Physics-Inspired-Method-for-Symbolic-Regression].md) | [代码](https://github.com/SJ001/AI-Feynman) |
+| 2018 | Proc.-R.-Soc.-A | Sparse-Identification-of-Nonlinear-Dynamics-for-Model-Predictive-Control-in-the-Low-Data-Limit | [论文](https://doi.org/10.1098/rspa.2018.0335) | [笔记](papers/[传统的符号回归]-[Proc.-R.-Soc.-A]-[2018]-[Sparse-Identification-of-Nonlinear-Dynamics-for-Model-Predictive-Control-in-the-Low-Data-Limit].md) | [代码](https://github.com/) |
+| 2023 | NeurIPS | Transformer-Based Planning for Symbolic Regression | [论文](https://proceedings.neurips.cc/paper_files/paper/2023/hash/8ffb4e3118280a66b192b6f06e0e2596-Abstract-Conference.html) | [笔记](papers/[传统的符号回归]-[NeurIPS]-[2023]-[Transformer-Based Planning for Symbolic Regression].md) | [代码](https://github.com/deep-symbolic-mathematics/TPSR) |
+| 2025 | nat-comput-sci | Discovering-Physical-Laws-with-Parallel-Symbolic-Enumeration | [论文](https://www.nature.com/articles/s43588-025-00904-8) | [笔记](papers/[传统的符号回归]-[nat-comput-sci]-[2025]-[Discovering-Physical-Laws-with-Parallel-Symbolic-Enumeration].md) | [代码](https://github.com/) |
+| 2021 | KBS | Probabilistic-Grammars-for-Equation-Discovery | [论文](https://doi.org/10.1016/j.knosys.2021.107077) | [笔记](papers/[传统的符号回归]-[KBS]-[2021]-[Probabilistic-Grammars-for-Equation-Discovery].md) | [代码](https://github.com/) |
+| 2023 | Inf.-Sci. | Dimensionally-Consistent-Equation-Discovery-through-Probabilistic-Attribute-Grammars | [论文](https://doi.org/10.1016/j.ins.2023.03.073) | [笔记](papers/[传统的符号回归]-[Inf.-Sci.]-[2023]-[Dimensionally-Consistent-Equation-Discovery-through-Probabilistic-Attribute-Grammars].md) | [代码](https://github.com/) |
+| 2025 | IFAC | Experimental-Design-for-Missing-Physics | [论文](https://doi.org/10.1016/j.ifacol.2025.07.192) | [笔记](papers/[传统的符号回归]-[IFAC]-[2025]-[Experimental-Design-for-Missing-Physics].md) | [代码](https://github.com/) |
+| 2022 | GPEM | Interpretability-in-Symbolic-Regression-A-Benchmark-of-Explanatory-Methods-Using-the-Feynman-Data-Set | [论文](https://doi.org/10.1007/s10710-022-09435-x) | [笔记](papers/[传统的符号回归]-[GPEM]-[2022]-[Interpretability-in-Symbolic-Regression-A-Benchmark-of-Explanatory-Methods-Using-the-Feynman-Data-Set].md) | [代码](https://github.com/gAldeia/iirsBenchmark) |
+| 2020 | GECCO | Symbolic-Regression-Driven-by-Training-Data-and-Prior-Knowledge | [论文](https://doi.org/10.1145/3377930.3390152) | [笔记](papers/[传统的符号回归]-[GECCO]-[2020]-[Symbolic-Regression-Driven-by-Training-Data-and-Prior-Knowledge].md) | [代码](https://github.com/) |
+| 2021 | CIS | Genetic-Programming-with-Separability-Detection-for-Symbolic-Regression | [论文](https://doi.org/10.1007/s40747-020-00240-6) | [笔记](papers/[传统的符号回归]-[CIS]-[2021]-[Genetic-Programming-with-Separability-Detection-for-Symbolic-Regression].md) | [代码](https://github.com/) |
+| 2026 | arXiv | ViSymRe-Vision-Multimodal-Symbolic-Regression | [论文](https://doi.org/10.48550/arXiv.2412.11139) | [笔记](papers/[传统的符号回归]-[arXiv]-[2026]-[ViSymRe-Vision-Multimodal-Symbolic-Regression].md) | [代码](https://github.com/) |
+| 2026 | arXiv | Towards-Scaling-Laws-for-Symbolic-Regression | [论文](https://doi.org/10.48550/arXiv.2510.26064) | [笔记](papers/[传统的符号回归]-[arXiv]-[2026]-[Towards-Scaling-Laws-for-Symbolic-Regression].md) | [代码](https://github.com/) |
+| 2025 | arXiv | StruSR-Structure-Aware-Symbolic-Regression-with-Physics-Informed-Taylor-Guidance | [论文](https://doi.org/10.48550/ARXIV.2510.06635) | [笔记](papers/[传统的符号回归]-[arXiv]-[2025]-[StruSR-Structure-Aware-Symbolic-Regression-with-Physics-Informed-Taylor-Guidance].md) | [代码](https://github.com/) |
+| 2025 | arXiv | Introduction-to-Symbolic-Regression-in-the-Physical-Sciences | [论文](https://doi.org/10.48550/ARXIV.2512.15920) | [笔记](papers/[传统的符号回归]-[arXiv]-[2025]-[Introduction-to-Symbolic-Regression-in-the-Physical-Sciences].md) | [代码](https://github.com/) |
+| 2025 | arXiv | Improving-Monte-Carlo-Tree-Search-for-Symbolic-Regression | [论文](https://doi.org/10.48550/arXiv.2509.15929) | [笔记](papers/[传统的符号回归]-[arXiv]-[2025]-[Improving-Monte-Carlo-Tree-Search-for-Symbolic-Regression].md) | [代码](https://github.com/PKU-CMEGroup/MCTS-4-SR) |
+| 2024 | arXiv | A-Neural-Guided-Dynamic-Symbolic-Network-for-Exploring-Mathematical-Expressions-from-Data | [论文](https://doi.org/10.48550/arXiv.2309.13705) | [笔记](papers/[传统的符号回归]-[arXiv]-[2024]-[A-Neural-Guided-Dynamic-Symbolic-Network-for-Exploring-Mathematical-Expressions-from-Data].md) | [代码](https://github.com/AILWQ/DySymNet) |
+| 2023 | arXiv | RSRM-Reinforcement-Symbolic-Regression-Machine | [论文](https://doi.org/10.48550/arXiv.2305.14656) | [笔记](papers/[传统的符号回归]-[arXiv]-[2023]-[RSRM-Reinforcement-Symbolic-Regression-Machine].md) | [代码](https://github.com/intell-sci-comput/RSRM) |
+| 2023 | arXiv | Interpretable-Machine-Learning-for-Science-with-PySR-and-SymbolicRegression.Jl | [论文](https://doi.org/10.48550/arXiv.2305.01582) | [笔记](papers/[传统的符号回归]-[arXiv]-[2023]-[Interpretable-Machine-Learning-for-Science-with-PySR-and-SymbolicRegression.Jl].md) | [代码](https://github.com/) |
+| 2023 | arXiv | Deep-Generative-Symbolic-Regression | [论文](https://doi.org/10.48550/arXiv.2401.00282) | [笔记](papers/[传统的符号回归]-[arXiv]-[2023]-[Deep-Generative-Symbolic-Regression].md) | [代码](https://github.com/) |
+| 2021 | arXiv | Deep-Symbolic-Regression-Recovering-Mathematical-Expressions-from-Data-via-Risk-Seeking-Policy-Gradients | [论文](https://doi.org/10.48550/arXiv.1912.04871) | [笔记](papers/[传统的符号回归]-[arXiv]-[2021]-[Deep-Symbolic-Regression-Recovering-Mathematical-Expressions-from-Data-via-Risk-Seeking-Policy-Gradients].md) | [代码](https://github.com/) |
+| 2024 | AIR | Interpretable-Scientific-Discovery-with-Symbolic-Regression-A-Review | [论文](https://doi.org/10.1007/s10462-023-10622-0) | [笔记](papers/[传统的符号回归]-[AIR]-[2024]-[Interpretable-Scientific-Discovery-with-Symbolic-Regression-A-Review].md) | [代码](https://github.com/) |
+| 2025 | ACM-CSUR | Recent-Advances-in-Symbolic-Regression | [论文](https://doi.org/10.1145/3735634) | [笔记](papers/[传统的符号回归]-[ACM-CSUR]-[2025]-[Recent-Advances-in-Symbolic-Regression].md) | [代码](https://github.com/) |
 | - | - | - | - | - | - |
 
 ---
@@ -30,6 +56,12 @@
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
 | --- | --- | --- | --- | --- | --- |
+| 2025 | unknown | RAG-SR-Retrieval-Augmented-Generation-for-Neural-Symbolic-Regression | - | [笔记](papers/[大模型增强先验]-[unknown]-[2025]-[RAG-SR-Retrieval-Augmented-Generation-for-Neural-Symbolic-Regression].md) | - |
+| 2026 | Sci.-Rep. | Knowledge-Integration-for-Physics-Informed-Symbolic-Regression-Using-Pre-Trained-Large-Language-Models | - | [笔记](papers/[大模型增强先验]-[Sci.-Rep.]-[2026]-[Knowledge-Integration-for-Physics-Informed-Symbolic-Regression-Using-Pre-Trained-Large-Language-Models].md) | - |
+| 2026 | arXiv | Prior-Guided-Symbolic-Regression-Towards-Scientific-Consistency-in-Equation-Discovery | - | [笔记](papers/[大模型增强先验]-[arXiv]-[2026]-[Prior-Guided-Symbolic-Regression-Towards-Scientific-Consistency-in-Equation-Discovery].md) | - |
+| 2025 | arXiv | In-Context-Learning-and-Reasoning-for-Symbolic-Regression-with-Large-Language-Models | - | [笔记](papers/[大模型增强先验]-[arXiv]-[2025]-[In-Context-Learning-and-Reasoning-for-Symbolic-Regression-with-Large-Language-Models].md) | - |
+| 2025 | arXiv | Finetuning-Large-Language-Model-as-an-Effective-Symbolic-Regressor | - | [笔记](papers/[大模型增强先验]-[arXiv]-[2025]-[Finetuning-Large-Language-Model-as-an-Effective-Symbolic-Regressor].md) | - |
+| 2025 | arXiv | DrSR-LLM-Based-Scientific-Equation-Discovery-with-Dual-Reasoning-from-Data-and-Experience | - | [笔记](papers/[大模型增强先验]-[arXiv]-[2025]-[DrSR-LLM-Based-Scientific-Equation-Discovery-with-Dual-Reasoning-from-Data-and-Experience].md) | - |
 | 2026 | AAAI | CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models | [论文](http://arxiv.org/abs/2412.18890) | [笔记](papers/[大模型改进搜索算法｜大模型增强先验]-[AAAI]-[2026]-[CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models].md) | [代码](https://github.com/pgg3/CoEvo) |
 | - | - | - | - | - | - |
 
@@ -39,6 +71,11 @@
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
 | --- | --- | --- | --- | --- | --- |
+| 2024 | Nature | Mathematical-Discoveries-from-Program-Search-with-Large-Language-Models | - | [笔记](papers/[大模型改进搜索算法]-[Nature]-[2024]-[Mathematical-Discoveries-from-Program-Search-with-Large-Language-Models].md) | - |
+| 2026 | arXiv | LLM-Meta-SR-In-Context-Learning-for-Evolving-Selection-Operators-in-Symbolic-Regression | - | [笔记](papers/[大模型改进搜索算法]-[arXiv]-[2026]-[LLM-Meta-SR-In-Context-Learning-for-Evolving-Selection-Operators-in-Symbolic-Regression].md) | - |
+| 2026 | arXiv | LLM-Based-Scientific-Equation-Discovery-via-Physics-Informed-Token-Regularized-Policy-Optimization | - | [笔记](papers/[大模型改进搜索算法]-[arXiv]-[2026]-[LLM-Based-Scientific-Equation-Discovery-via-Physics-Informed-Token-Regularized-Policy-Optimization].md) | - |
+| 2025 | arXiv | Iterated-Agent-for-Symbolic-Regression | - | [笔记](papers/[大模型改进搜索算法]-[arXiv]-[2025]-[Iterated-Agent-for-Symbolic-Regression].md) | - |
+| 2024 | arXiv | Symbolic-Regression-with-a-Learned-Concept-Library | - | [笔记](papers/[大模型改进搜索算法]-[arXiv]-[2024]-[Symbolic-Regression-with-a-Learned-Concept-Library].md) | - |
 | 2025 | Arxiv | DrSR-LLM-based-Scientific-Equation-Discovery-with-Dual-Reasoning-from-Data-and-Experience | [论文](https://arxiv.org/abs/2506.04282) | [笔记](papers/[大模型改进搜索算法]-[Arxiv]-[2025]-[DrSR-LLM-based-Scientific-Equation-Discovery-with-Dual-Reasoning-from-Data-and-Experience].md) | [代码](https://github.com/) |
 | 2025 | ICLR | LLM-SR-Scientific-Equation-Discovery-via-Programming-with-Large-Language-Models | [论文](https://arxiv.org/abs/2404.18400) | [笔记](papers/[大模型改进搜索算法]-[ICLR]-[2025]-[LLM-SR-Scientific-Equation-Discovery-via-Programming-with-Large-Language-Models].md) | [代码](https://github.com/deep-symbolic-mathematics/LLM-SR) |
 | 2026 | AAAI | CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models | [论文](http://arxiv.org/abs/2412.18890) | [笔记](papers/[大模型改进搜索算法｜大模型增强先验]-[AAAI]-[2026]-[CoEvo-Continual-Evolution-of-Symbolic-Solutions-Using-Large-Language-Models].md) | [代码](https://github.com/pgg3/CoEvo) |
@@ -51,6 +88,11 @@
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
 | --- | --- | --- | --- | --- | --- |
+| 2026 | unknown | MATHMO-Automated-Mathematical-Modeling-through-Adaptive-Search | - | [笔记](papers/[大模型调用外部工具]-[unknown]-[2026]-[MATHMO-Automated-Mathematical-Modeling-through-Adaptive-Search].md) | - |
+| 2024 | PoF | Large-Language-Models-for-Automatic-Equation-Discovery-of-Nonlinear-Dynamics | - | [笔记](papers/[大模型调用外部工具]-[PoF]-[2024]-[Large-Language-Models-for-Automatic-Equation-Discovery-of-Nonlinear-Dynamics].md) | - |
+| 2025 | OpenReview | LLM-Based-Symbolic-Regression-with-Tool-Augmented-Multi-Objective-Optimization | - | [笔记](papers/[大模型调用外部工具]-[OpenReview]-[2025]-[LLM-Based-Symbolic-Regression-with-Tool-Augmented-Multi-Objective-Optimization].md) | - |
+| 2026 | arXiv | Think-like-a-Scientist-Physics-Guided-LLM-Agent-for-Equation-Discovery | - | [笔记](papers/[大模型调用外部工具]-[arXiv]-[2026]-[Think-like-a-Scientist-Physics-Guided-LLM-Agent-for-Equation-Discovery].md) | - |
+| 2026 | arXiv | Agentic-Exploration-of-Physics-Models | - | [笔记](papers/[大模型调用外部工具]-[arXiv]-[2026]-[Agentic-Exploration-of-Physics-Models].md) | - |
 | - | - | - | - | - | - |
 
 ---
@@ -59,6 +101,8 @@
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
 | --- | --- | --- | --- | --- | --- |
+| 2026 | arXiv | MDBench-Benchmarking-Data-Driven-Methods-for-Model-Discovery | - | [笔记](papers/[基于大模型的符号回归测试基准]-[arXiv]-[2026]-[MDBench-Benchmarking-Data-Driven-Methods-for-Model-Discovery].md) | - |
+| 2025 | arXiv | NewtonBench-Benchmarking-Generalizable-Scientific-Law-Discovery-in-LLM-Agents | - | [笔记](papers/[基于大模型的符号回归测试基准]-[arXiv]-[2025]-[NewtonBench-Benchmarking-Generalizable-Scientific-Law-Discovery-in-LLM-Agents].md) | - |
 | 2025 | ICML | LLM-SRBench-A-New-Benchmark-for-Scientific-Equation-Discovery-with-Large-Language-Models | [论文](http://arxiv.org/abs/2504.10415) | [笔记](papers/[基于大模型的符号回归测试基准]-[ICML]-[2025]-[LLM-SRBench-A-New-Benchmark-for-Scientific-Equation-Discovery-with-Large-Language-Models].md) | [代码](https://huggingface.co/datasets/nnheui/llm-srbench) |
 | - | - | - | - | - | - |
 
@@ -68,6 +112,9 @@
 
 | 年份 | 会议/期刊 | 论文 | 链接 | 摘要 | 代码 |
 | --- | --- | --- | --- | --- | --- |
+| 2025 | Nat.-Comput.-Sci. | Discovering-Network-Dynamics-with-Neural-Symbolic-Regression | - | [笔记](papers/[基于大模型的符号回归的应用]-[Nat.-Comput.-Sci.]-[2025]-[Discovering-Network-Dynamics-with-Neural-Symbolic-Regression].md) | - |
+| 2026 | arXiv | AutoSciDACT-Automated-Scientific-Discovery-through-Contrastive-Embedding-and-Hypothesis-Testing | - | [笔记](papers/[基于大模型的符号回归的应用]-[arXiv]-[2026]-[AutoSciDACT-Automated-Scientific-Discovery-through-Contrastive-Embedding-and-Hypothesis-Testing].md) | - |
+| 2024 | arXiv | Combining-Neural-Networks-and-Symbolic-Regression-for-Analytical-Lyapunov-Function-Discovery | - | [笔记](papers/[基于大模型的符号回归的应用]-[arXiv]-[2024]-[Combining-Neural-Networks-and-Symbolic-Regression-for-Analytical-Lyapunov-Function-Discovery].md) | - |
 | - | - | - | - | - | - |
 
 ---

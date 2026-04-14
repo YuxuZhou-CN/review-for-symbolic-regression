@@ -14,7 +14,7 @@
 > 过去很多工作说“符号回归更可解释”，但通常只是用表达式长度来衡量 interpretability。本文进一步追问：如果不同模型都可以搭配 explanatory methods，那么 SR 的“可解释”到底体现在哪里？于是作者在 100 个有真值物理方程的 Feynman benchmark 上统一比较各种模型与解释器，让“谁更可解释”不再停留在直觉判断，而变成一个可以量化分析的问题。
 
 ## 框架图
-> ![framework](../images/aldeia2022_fig3.png)
+> ![framework](../images/benchmark-4-explanatory-feyman-data-set.png)
 
 **框架工作流描述**：
 
