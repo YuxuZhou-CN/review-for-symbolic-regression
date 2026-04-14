@@ -1,8 +1,8 @@
 # [传统的符号回归]-[unknown]-[2026]-[Robust Equation Structure Learning with Adaptive Refinement]
 
-*论文下载地址：[]()*
+*论文下载地址：[https://openreview.net/forum?id=z9TKJhLVKj](https://openreview.net/forum?id=z9TKJhLVKj)*
 
-*代码是否开源：[待确认](https://github.com/)*
+*代码是否开源：[https://github.com/Liyunlun/restart](https://github.com/Liyunlun/restart)*
 
 ## 一句话总结内容
 > RESTART是一个用于符号回归的框架，它通过集成短期目标化精炼和长期结构库，实现了完整的假设-实验-分析科学发现循环，在多个基准测试中实现了比现有方法更低的误差和更高的恢复精度。
@@ -14,7 +14,7 @@
 > RESTART的创新点在于其短期目标化精炼机制。例如，在处理一个复杂的生物学方程时，当前假设可能遗漏了关键的谐波交互项。传统方法要么随机搜索，要么仅基于损失值提供弱反馈。而RESTART会首先学习一个探索函数g_t，该函数明确建模当前假设f_t未能解释的信号。具体来说，它求解g_t = arg min_g L(g(f_t(x), x), y)，其中g_t的符号形式描述了如何基于当前预测值和原始特征来调整预测以更好地匹配数据。这个g_t（例如，可能揭示出需要添加一个sin(k*x)项）会被转化为高度具体的反馈，并整合到提示中，引导LLM生成针对性的修正（如添加缺失的谐波项），而不是进行盲目的语法修改。这种数据驱动的、局部化的精炼使得RESTART能够精确地识别并纠正结构错误，如在BPG12任务中成功识别出LLMSR遗漏的谐波交互。
 
 ## 框架图
-> ![framework](../images/your_figure.png)
+> ![framework](../images/RESTART.png)
 
 **框架工作流描述**：
 

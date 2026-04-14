@@ -1,8 +1,8 @@
-# [传统的符号回归]-[unknown]-[unknown]-[Discovering Symbolic Partial Differential Equation by Abductive Learning]
+# [传统的符号回归]-[unknown]-[2025]-[Discovering Symbolic Partial Differential Equation by Abductive Learning]
 
-*论文下载地址：[]()*
+*论文下载地址：[https://openreview.net/forum?id=j6vywikodV](https://openreview.net/forum?id=j6vywikodV)*
 
-*代码是否开源：[待确认](https://github.com/)*
+*代码是否开源：[https://github.com/AbductiveLearning/ABL-PDE](https://github.com/AbductiveLearning/ABL-PDE)*
 
 ## 一句话总结内容
 > 本文提出ABL-PDE方法，在溯因学习框架下结合一阶逻辑知识库与神经网络学习模块，通过一致性优化过程实现符号偏微分方程的鲁棒发现。
@@ -14,7 +14,7 @@
 > 以Navier-Stokes方程发现为例，传统方法需要预定义候选项库，可能因库不够表达而漏掉关键项，或因冗余项过多引入噪声。ABL-PDE通过FOL知识库动态生成规范形式项，结合连续性方程等领域知识约束（如C6约束），自动消除冗余项如vyy（通过vy = -ux替换为uxy）。同时，一致性优化利用已发现物理信息改进导数估计，即使初始估计不准确，也能通过MSS选择最小项集、FEMTrain联合优化网络参数与系数，最终在10%噪声下仍能准确发现∂tu + u·∇u = -∇p + ν∇²u + f等复杂结构，而对比方法DL-PDE++则产生冗余项导致误差增大。
 
 ## 框架图
-> ![framework](../images/your_figure.png)
+> ![framework](../images/ABL-PDE.png)
 
 **框架工作流描述**：
 

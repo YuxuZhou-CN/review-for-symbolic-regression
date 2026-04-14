@@ -1,8 +1,8 @@
-# [传统的符号回归]-[unknown]-[unknown]-[Transformer-Based Planning for Symbolic Regression]
+# [传统的符号回归]-[NeurIPS]-[2023]-[Transformer-Based Planning for Symbolic Regression]
 
-*论文下载地址：[]()*
+*论文下载地址：[https://proceedings.neurips.cc/paper_files/paper/2023/hash/8ffb4e3118280a66b192b6f06e0e2596-Abstract-Conference.html](https://proceedings.neurips.cc/paper_files/paper/2023/hash/8ffb4e3118280a66b192b6f06e0e2596-Abstract-Conference.html)*
 
-*代码是否开源：[待确认](https://github.com/)*
+*代码是否开源：[https://github.com/deep-symbolic-mathematics/TPSR](https://github.com/deep-symbolic-mathematics/TPSR)*
 
 ## 一句话总结内容
 > 本文提出TPSR，一种将蒙特卡洛树搜索规划算法集成到预训练Transformer解码过程中的符号回归方法，以在方程生成时融入拟合精度和复杂度等不可微验证反馈。
@@ -14,7 +14,7 @@
 > TPSR的创新点在于将MCTS规划与预训练Transformer结合，在解码过程中实时优化方程生成。例如，传统Transformer方法（如E2E）使用束搜索或采样解码，仅依赖预训练模型的token级概率生成候选方程，然后在生成后根据拟合指标选择最优解，这忽略了生成过程中的性能反馈。而TPSR在每一步token生成时，通过MCTS进行前瞻搜索：它利用预训练模型提供top-k候选token（扩展阶段），然后用束搜索模拟完成方程（评估阶段），计算包含NMSE拟合误差和复杂度惩罚的奖励（如公式2），并通过反向传播更新搜索树中的Q值，从而在生成过程中就引导模型朝向高奖励（即高精度、低复杂度）的方程方向。这种机制使得模型能动态调整生成路径，避免陷入局部最优，实验表明其在多个基准数据集上显著优于传统解码策略。
 
 ## 框架图
-> ![framework](../images/your_figure.png)
+> ![framework](../images/TPSR.png)
 
 **框架工作流描述**：
 

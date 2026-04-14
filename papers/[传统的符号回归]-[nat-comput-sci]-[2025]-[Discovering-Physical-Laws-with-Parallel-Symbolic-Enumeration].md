@@ -1,7 +1,7 @@
-# [传统的符号回归]-[arXiv]-[2025]-[Discovering Physical Laws with Parallel Symbolic Enumeration]
+# [传统的符号回归]-[Nat Comput Sci]-[2025]-[Discovering Physical Laws with Parallel Symbolic Enumeration]
 
-*论文下载地址：[https://doi.org/10.48550/arXiv.2407.04405](https://doi.org/10.48550/arXiv.2407.04405)*
-
+*论文下载地址：[https://www.nature.com/articles/s43588-025-00904-8](https://www.nature.com/articles/s43588-025-00904-8)*
+> 该论文另有 arXiv 预印本补充版本：[arXiv](https://arxiv.org/abs/2407.04405v4)。
 *代码是否开源：[待确认](https://github.com/)*
 
 ## 一句话总结内容
@@ -14,7 +14,7 @@
 > 一个具体的创新例子是PSRN网络中的符号层设计。在传统符号回归中，表达式如sin(x1 + x2)和exp(x1 + x2)都需要独立计算公共子树(x1 + x2)的值，导致重复计算。PSRN通过符号层自动捕获这些公共子树，在GPU上并行计算一次子树值，然后复用于所有包含该子树的更复杂表达式的评估。例如，当输入基表达式集包含x1和x2时，符号层会并行计算所有一元和二元操作的结果（如x1 + x2, sin(x1), exp(x2)等），并将这些中间值存储为张量输出。在后续层中，这些值被直接重用，避免了重新计算。这种机制使得PSRN能在几秒钟内评估数亿个候选表达式，而传统方法需要独立评估每个表达式，计算效率低下。实验表明，这种设计在合成和实验数据集上能将运行时间减少一个数量级，同时将恢复准确率提高高达99%。
 
 ## 框架图
-> ![framework](../images/your_figure.png)
+> ![framework](../images/discover_phy_law_parallel_SR.png)
 
 **框架工作流描述**：
 
