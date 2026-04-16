@@ -1,8 +1,8 @@
-# [大模型增强先验]-[Sci. Rep.]-[2026]-[Knowledge Integration for Physics-Informed Symbolic Regression Using Pre-Trained Large Language Models]
+# [大模型增强先验]-[Scientific Reports]-[2026]-[Knowledge Integration for Physics-Informed Symbolic Regression Using Pre-Trained Large Language Models]
 
 *论文下载地址：[https://doi.org/10.1038/s41598-026-35327-6](https://doi.org/10.1038/s41598-026-35327-6)*
 
-*代码是否开源：[待确认](https://github.com/)*
+*代码是否开源：[https://github.com/bilgesi/SR-LLM-Integration.git](https://github.com/bilgesi/SR-LLM-Integration.git)*
 
 ## 一句话总结内容
 > 该研究提出了一种将预训练大语言模型（LLM）集成到物理信息符号回归（PiSR）损失函数中的方法，通过LLM评估候选方程的物理一致性、维度和简洁性来引导搜索，从而自动化领域知识整合并提升在噪声数据下的鲁棒性。
