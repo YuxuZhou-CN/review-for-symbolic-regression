@@ -2,7 +2,7 @@
 
 *论文下载地址：[https://doi.org/10.48550/arXiv.2410.17448](https://doi.org/10.48550/arXiv.2410.17448)*
 
-*代码是否开源：[待确认](https://github.com/)*
+*代码是否开源：[https://github.com/ATOMSLab/LLMsforSR](https://github.com/ATOMSLab/LLMsforSR)*
 
 ## 一句话总结内容
 > 本文提出了一种利用大语言模型（GPT-4/GPT-4o）进行符号回归的工作流，通过上下文学习与推理，结合科学背景的自然语言描述和外部数值优化，从数据中迭代生成并改进数学表达式。

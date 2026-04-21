@@ -1,6 +1,6 @@
-# [传统的符号回归]-[arXiv]-[2024]-[A Neural-Guided Dynamic Symbolic Network for Exploring Mathematical Expressions from Data]
+# [传统的符号回归]-[ICML]-[2024]-[A Neural-Guided Dynamic Symbolic Network for Exploring Mathematical Expressions from Data]
 
-*论文下载地址：[https://doi.org/10.48550/arXiv.2309.13705](https://doi.org/10.48550/arXiv.2309.13705)*
+*论文下载地址：[https://openreview.net/forum?id=IejxxE9DO2](https://openreview.net/forum?id=IejxxE9DO2)*
 
 *代码是否开源：[https://github.com/AILWQ/DySymNet](https://github.com/AILWQ/DySymNet)*
 

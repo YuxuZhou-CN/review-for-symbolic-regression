@@ -2,7 +2,7 @@
 
 *论文下载地址：[https://doi.org/10.1016/j.ins.2023.03.073](https://doi.org/10.1016/j.ins.2023.03.073)*
 
-*代码是否开源：[待确认](https://github.com/)*
+*代码是否开源：[https://github.com/brencej/ProGED](https://github.com/brencej/ProGED)*
 
 ## 一句话总结内容
 > 本文提出了一种基于概率属性语法的方法，用于在方程发现（符号回归）中确保维度一致性，并通过算法将属性语法转换为概率上下文无关语法，在Feynman基准测试中验证了其有效性。

@@ -2,7 +2,7 @@
 
 *论文下载地址：[https://arxiv.org/abs/2506.04282](https://arxiv.org/abs/2506.04282)*
 
-*代码是否开源：[待确认](https://github.com/)*
+*代码是否开源：[无代码](https://github.com/)*
 
 
 ## 一句话总结内容

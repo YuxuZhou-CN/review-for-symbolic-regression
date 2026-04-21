@@ -1,8 +1,8 @@
-# [传统的符号回归]-[arXiv]-[2021]-[Deep Symbolic Regression: Recovering Mathematical Expressions from Data via Risk-Seeking Policy Gradients]
+# [传统的符号回归]-[ICLR]-[2021]-[Deep Symbolic Regression: Recovering Mathematical Expressions from Data via Risk-Seeking Policy Gradients]
 
 *论文下载地址：[https://doi.org/10.48550/arXiv.1912.04871](https://doi.org/10.48550/arXiv.1912.04871)*
 
-*代码是否开源：[待确认](https://github.com/)*
+*代码是否开源：[https://github.com/dso-org/deep-symbolic-optimization?utm_source=openai](https://github.com/dso-org/deep-symbolic-optimization?utm_source=openai)*
 
 ## 一句话总结内容
 > 本文提出了一种基于风险寻求策略梯度的深度符号回归方法，使用循环神经网络生成数学表达式分布，并通过优化最佳性能而非期望性能来训练网络，在基准测试中优于包括Eureqa在内的多种基线方法。

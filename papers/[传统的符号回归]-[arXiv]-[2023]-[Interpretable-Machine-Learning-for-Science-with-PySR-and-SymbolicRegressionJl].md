@@ -2,7 +2,7 @@
 
 *论文下载地址：[https://doi.org/10.48550/arXiv.2305.01582](https://doi.org/10.48550/arXiv.2305.01582)*
 
-*代码是否开源：[https://github.com/MilesCranmer/pysr_paper](https://github.com/)*
+*代码是否开源：[https://github.com/MilesCranmer/pysr_paper](https://github.com/MilesCranmer/pysr_paper/)*
 
 ## 一句话总结内容
 > PySR是一个开源符号回归库，通过多群体进化算法和演化-简化-优化循环，旨在为科学发现提供可解释的符号模型。

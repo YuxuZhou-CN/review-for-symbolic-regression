@@ -1,4 +1,4 @@
-# [传统的符号回归]-[unknown]-[2025]-[Graph-Based Symbolic Regression with Invariance and Constraint Encoding]
+# [传统的符号回归]-[NeurIPS]-[2025]-[Graph-Based Symbolic Regression with Invariance and Constraint Encoding]
 
 *论文下载地址：[https://openreview.net/forum?id=JYB6wFcbky](https://openreview.net/forum?id=JYB6wFcbky)*
 

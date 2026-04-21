@@ -1,4 +1,4 @@
-# [传统的符号回归]-[unknown]-[2025]-[Discovering Symbolic Partial Differential Equation by Abductive Learning]
+# [传统的符号回归]-[NeurIPS]-[2025]-[Discovering Symbolic Partial Differential Equation by Abductive Learning]
 
 *论文下载地址：[https://openreview.net/forum?id=j6vywikodV](https://openreview.net/forum?id=j6vywikodV)*
 

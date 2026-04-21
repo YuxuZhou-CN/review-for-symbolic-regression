@@ -2,7 +2,7 @@
 
 *论文下载地址：[https://doi.org/10.1098/rspa.2018.0335](https://doi.org/10.1098/rspa.2018.0335)*
 
-*代码是否开源：[待确认](https://github.com/)*
+*代码是否开源：[https://github.com/eurika-kaiser/SINDY-MPC](https://github.com/eurika-kaiser/SINDY-MPC)*
 
 ## 一句话总结内容
 > 本文提出SINDY-MPC框架，将稀疏辨识非线性动力学（SINDY）方法扩展到包含驱动效应的模型辨识，并与模型预测控制（MPC）结合，实现在数据有限、噪声存在条件下对非线性系统的高效、可解释数据驱动控制。
