@@ -2,7 +2,7 @@
 
 *论文下载地址：[https://doi.org/10.1007/s40747-020-00240-6](https://doi.org/10.1007/s40747-020-00240-6)*
 
-*代码是否开源：[无代码](https://github.com/)*
+*代码是否开源：[https://www.jianguoyun.com/p/DQ5TLQUQrdfiCBj869ED.](https://www.jianguoyun.com/p/DQ5TLQUQrdfiCBj869ED.)*
 
 ## 一句话总结内容
 > 本文提出了一种结合可分离性检测的遗传编程方法（SD-GP），通过检测输入特征的加性可分离特性，利用多染色体表示和最小二乘法优化权重，以提高符号回归问题的搜索效率和成功率。

@@ -2,7 +2,8 @@
 
 *论文下载地址：[https://www.nature.com/articles/s43588-025-00904-8](https://www.nature.com/articles/s43588-025-00904-8)*
 > 该论文另有 arXiv 预印本补充版本：[arXiv](https://arxiv.org/abs/2407.04405v4)。
-*代码是否开源：[待确认](https://github.com/)*
+
+*代码是否开源：[https://github.com/x66ccff/PSRN](https://github.com/x66ccff/PSRN)*
 
 ## 一句话总结内容
 > 本文提出了一种并行符号枚举（PSE）方法，通过并行符号回归网络（PSRN）自动识别和重用表达式树中的公共子树，并结合令牌生成器（如遗传编程或蒙特卡洛树搜索）进行迭代搜索，从而在符号回归任务中实现更高的准确性和计算效率。

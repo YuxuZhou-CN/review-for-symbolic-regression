@@ -1,4 +1,4 @@
-# [大模型增强先验]-[arXiv]-[2025]-[LLM-SR: Scientific Equation Discovery via Programming with Large Language Models]
+# [大模型增强先验]-[ICLR]-[2025]-[LLM-SR: Scientific Equation Discovery via Programming with Large Language Models]
 
 *论文下载地址：[https://doi.org/10.48550/arXiv.2404.18400](https://doi.org/10.48550/arXiv.2404.18400)*
 

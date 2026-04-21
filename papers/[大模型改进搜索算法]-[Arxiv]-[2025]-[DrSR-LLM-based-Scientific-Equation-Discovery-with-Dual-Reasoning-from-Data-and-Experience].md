@@ -1,8 +1,8 @@
-# [大模型改进搜索算法]-[Arxiv]-[2025]-[DrSR: LLM based Scientific Equation Discovery with Dual Reasoning from Data and Experience]
+# [大模型改进搜索算法]-[arxiv]-[2025]-[DrSR: LLM based Scientific Equation Discovery with Dual Reasoning from Data and Experience]
 
 *论文下载地址：[https://arxiv.org/abs/2506.04282](https://arxiv.org/abs/2506.04282)*
 
-*代码是否开源：[待确认](https://github.com/)*
+*代码是否开源：[无代码](https://github.com/)*
 
 
 ## 一句话总结内容

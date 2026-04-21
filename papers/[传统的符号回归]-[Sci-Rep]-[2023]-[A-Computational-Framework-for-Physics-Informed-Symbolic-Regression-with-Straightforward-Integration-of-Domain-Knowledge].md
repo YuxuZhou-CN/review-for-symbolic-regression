@@ -2,7 +2,7 @@
 
 *论文下载地址：[https://doi.org/10.1038/s41598-023-28328-2](https://doi.org/10.1038/s41598-023-28328-2)*
 
-*代码是否开源：[待确认](https://github.com/)*
+*代码是否开源：[https://github.com/LironSimon/SciMED](https://github.com/LironSimon/SciMED)*
 
 ## 一句话总结内容
 > 本文提出了一个名为SciMED的计算框架，用于物理信息符号回归，通过科学家在环（SITL）方法，将领域知识直接集成到遗传算法驱动的特征选择、自动机器学习和两级符号回归流程中，以从物理数据中发现有意义的符号表达式。

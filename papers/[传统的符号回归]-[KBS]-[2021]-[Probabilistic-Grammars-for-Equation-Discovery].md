@@ -2,7 +2,7 @@
 
 *论文下载地址：[https://doi.org/10.1016/j.knosys.2021.107077](https://doi.org/10.1016/j.knosys.2021.107077)*
 
-*代码是否开源：[待确认](https://github.com/)*
+*代码是否开源：[https://github.com/brencej/ProGED](https://github.com/brencej/ProGED)*
 
 ## 一句话总结内容
 > 该论文提出在方程发现（符号回归）中使用概率上下文无关文法（PCFGs）来编码软约束，通过为文法规则分配概率来优雅地实现简约原则，并证明其在基于蒙特卡洛的采样算法中能提高搜索效率。

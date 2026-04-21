@@ -1,4 +1,4 @@
-# [传统的符号回归]-[unknown]-[2026]-[Robust Equation Structure Learning with Adaptive Refinement]
+# [传统的符号回归]-[ICLR]-[2026]-[Robust Equation Structure Learning with Adaptive Refinement]
 
 *论文下载地址：[https://openreview.net/forum?id=z9TKJhLVKj](https://openreview.net/forum?id=z9TKJhLVKj)*
 

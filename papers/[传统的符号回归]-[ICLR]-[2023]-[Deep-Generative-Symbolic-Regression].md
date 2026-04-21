@@ -1,8 +1,8 @@
-# [传统的符号回归]-[arXiv]-[2023]-[Deep Generative Symbolic Regression]
+# [传统的符号回归]-[ICLR]-[2023]-[Deep Generative Symbolic Regression]
 
 *论文下载地址：[https://doi.org/10.48550/arXiv.2401.00282](https://doi.org/10.48550/arXiv.2401.00282)*
 
-*代码是否开源：[待确认](https://github.com/)*
+*代码是否开源：[(https://github.com/samholt/DeepGenerativeSymbolicRegression.git)](https://github.com/samholt/DeepGenerativeSymbolicRegression.git)*
 
 ## 一句话总结内容
 > 本文提出了深度生成符号回归（DGSR）框架，通过预训练的深度生成模型学习方程和数据集的固有规律性，以解决传统符号回归方法在输入变量增多时难以扩展和计算效率低的问题。
