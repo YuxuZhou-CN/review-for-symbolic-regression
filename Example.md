@@ -1,98 +1,96 @@
-# [方向]-[会议/期刊]-[年份]-[论文名]
+# [Direction] - [Venue / Journal] - [Year] - [Paper Title]
 
-> 说明：
-> 1. 文件名建议与本文件第一行保持一致，格式为：
->    [方向]-[会议/期刊]-[年份]-[论文名].md
-> 2. 方向请尽量使用仓库现有栏目名称：
->    - 传统的符号回归
->    - 大模型增强先验
->    - 大模型改进搜索算法
->    - 大模型调用外部工具
->    - 基于大模型的符号回归测试基准
->    - 基于大模型的符号回归的应用
-> 3. 如果一篇论文属于多个方向，请使用中文竖线“｜”分隔。
-> 4. 如果需要插图，请先将图片放入仓库根目录下的 `images/` 文件夹，再使用相对路径引用，例如：
->    ![framework](../images/your_figure.png)
+> Notes:
+> 1. Keep the first heading consistent with the file name whenever possible.
+> 2. Recommended file name format:
+>    `[Direction]-[Venue]-[Year]-[Paper-Title].md`
+> 3. Use one of the existing English directions when possible:
+>    - Traditional SR
+>    - LLM Priors
+>    - LLM Search
+>    - LLM Tool Use
+>    - LLM SR Benchmarks
+>    - LLM SR Applications
+>    - LLM Search and Priors
+> 4. If a paper belongs to multiple directions, use `and` in the direction name.
+> 5. If a figure is needed, place it in the repository-level `images/` folder and reference it with a relative path, for example:
+>    `![framework](../images/example.png)`
 
-*论文下载地址：[论文链接](论文链接)*
+*Paper download link: [paper link](paper link)*
 
-*代码是否开源：[代码链接；若未开源可写“未开源”或“待确认”](代码链接)*
+*Code open source: [code link, or write "not open-sourced" / "to be confirmed"](code link)*
 
-## 一句话总结内容
-> 用一句话概括这篇论文主要做了什么。
+## One-sentence Summary
+> Summarize what the paper mainly does in one sentence.
 
-## 一句话总结创新贡献
-> 用一句话概括这篇论文相较已有工作的核心创新点。
+## One-sentence Summary of Innovation
+> Summarize the paper's core contribution compared with prior work.
 
-## 举一个例子说明这篇文章的创新点
-> 用一个具体例子说明：这篇论文的方法为什么有特点，或者相比已有方法到底改进了什么。
+## Example Illustrating the Innovation
+> Use a concrete example to explain why the method is distinctive or what it improves over existing methods.
 
-## 框架图
-> ![framework](../images/your_figure.png)
+## Framework Diagram
+> ![framework](../images/example.png)
 
-**框架工作流描述**：
+**Framework Workflow Description**:
 
-1. **第一步**：写清输入是什么，例如数据、任务描述、已有表达式、外部知识等  
-2. **第二步**：写清核心模块如何工作，例如搜索、生成、优化、筛选、推理等  
-3. **第三步**：写清输出是什么，例如最终表达式、候选公式集合、评测结果等  
+1. **Step 1**: Clarify the input, such as data, task descriptions, existing expressions, or external knowledge.
+2. **Step 2**: Explain how the core modules work, such as search, generation, optimization, filtering, or reasoning.
+3. **Step 3**: Clarify the output, such as the final expression, candidate formula set, or evaluation result.
 
-> 如果论文没有特别合适的图，也可以不放图，只保留文字说明。
+> If the paper does not have a suitable figure, this section can be described in text only.
 
-## 本文挑战及已有工作不足
-> 简要说明：
-> - 这篇论文想解决的关键问题是什么
-> - 作者认为已有方法的不足主要在哪里
+## Challenges and Limitations of Existing Work
+> Briefly explain:
+> - What key problem this paper aims to solve.
+> - What limitations the authors identify in existing methods.
 
-## 方法部分重点整理
-> 这一部分建议围绕论文本身的方法主线来写。
->
-> 如果是**方法论文**：
-> - 可以按模块写方法流程
-> - 可以拆成若干关键技术点
-> - 可以分析其搜索策略、先验融入方式、优化方式、评估机制等
->
-> 如果是**综述论文**：
-> - 可以按作者提出的方法分类来整理
-> - 可以重点总结文章如何组织该领域的方法谱系
->
-> 如果这篇论文方法较简单，也可以简要写成一段，不必强行拆得太细。
+## Key Points of the Method Section
+> Organize this section around the main method proposed in the paper.
 
-## 印象最深刻的点
-> 写你认为这篇论文中最值得记住的一点。尽量具体，不要只写“很有创新”。
+> For a **method paper**:
+> - Describe the method pipeline by module.
+> - Break down the key technical components.
+> - Analyze the search strategy, prior integration, optimization, or evaluation mechanism.
 
-## 对我们的启发
-> 简述文章带来的启发
+> For a **survey paper**:
+> - Summarize the taxonomy proposed by the authors.
+> - Highlight how the paper organizes the method landscape.
 
-## Idea是否好想
-> 分析Idea
+> If the method is simple, a concise paragraph is enough.
 
-## 是否有开创性
-> 判断这篇论文更偏：
-> - 开创性工作
-> - 改进型工作
-> - 系统整合型工作
-> - benchmark / survey 型工作  
->
-> 并简要说明理由。
+## Most Impressive Point
+> Write down the most memorable point of the paper. Be specific.
 
-## 是否属于热点
-> 判断它是否属于当前研究热点，并说明对应的是哪一类热点方向。
+## Inspiration for Our Work
+> Describe what this paper suggests for our own research.
 
-## 其他需要补充的点（可选）
-> 可以补充论文中一些不方便放在前面、但值得记录的信息，例如：
-> - 数据集特点
-> - 特殊实验设定
-> - 评价指标
-> - 开源情况
-> - 复现难点
+## Is the Idea Easy to Conceive?
+> Analyze whether the idea is straightforward or difficult to come up with.
 
-## 与其他论文的关联（可选）
-> 可以说明：
-> - 与哪篇论文最接近
-> - 与哪篇论文互补
-> - 可以和哪些论文串成同一条研究脉络
+## Is It Pioneering?
+> Classify the paper as one of the following and briefly justify the choice:
+> - Pioneering work
+> - Incremental improvement
+> - System integration
+> - Benchmark / survey work
 
-## 还有哪些不足的地方（未来工作）
-> 客观总结这篇论文还存在哪些局限，以及后续可能继续推进的方向。
+## Is It a Hot Topic?
+> Judge whether the paper belongs to a current research trend, and specify the corresponding trend.
 
-example version: 0.0.6
+## Other Notes (Optional)
+> Add details that are worth recording but do not fit naturally above, such as:
+> - Dataset characteristics
+> - Special experimental settings
+> - Evaluation metrics
+> - Open-source status
+> - Reproduction challenges
+
+## Connections to Other Papers (Optional)
+> Explain:
+> - Which paper is most closely related.
+> - Which paper is complementary.
+> - Which papers can be connected into the same research line.
+
+## Limitations and Future Work
+> Summarize the limitations of the paper and possible future directions.
