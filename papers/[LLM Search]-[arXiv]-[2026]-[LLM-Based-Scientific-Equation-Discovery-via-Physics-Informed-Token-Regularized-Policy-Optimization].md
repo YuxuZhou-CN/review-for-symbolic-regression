@@ -1,0 +1,66 @@
+# [LLM-Based Scientific Equation Discovery via Physics-Informed Token-Regularized Policy Optimization] - [arXiv] - [2026]
+
+*Paper download link: [https://doi.org/10.48550/arXiv.2602.10576](https://doi.org/10.48550/arXiv.2602.10576)*
+
+*Code open source: [No code](https://github.com/)*
+
+## Summary in One Sentence
+> This paper proposes the PiT-PO framework, which evolves large language models from static equation generators into adaptive generators through physics-informed token-regularized policy optimization to discover scientifically consistent and structurally concise equations.
+
+## Summary of Innovation in One Sentence
+> The main contribution is the design of a dual-constraint learning signal and a token-aware policy update mechanism, enabling parametric adaptation of large language models in symbolic regression tasks, surpassing the static generation paradigm that relies solely on prompt guidance.
+
+## Example Illustrating the Innovation
+> The innovation of the paper can be specifically illustrated through a turbulence modeling task. Traditional methods, such as RANS models, when predicting Reynolds stresses for periodic hill flows, often produce non-physical extreme values or violate boundary conditions due to insufficient physical constraints. The PiT-PO framework, through its hierarchical physics constraint mechanism, embeds four strict domain-specific constraints into the reward function: realizability ensures the stress tensor has positive eigenvalues; boundary condition consistency requires stress to decay to zero at the wall; asymptotic scaling enforces a cubic relationship between stress and wall distance in the viscous sublayer; energy consistency aligns predicted stress with turbulent kinetic energy production. Simultaneously, the support exclusion theorem identifies mathematically redundant terms by analyzing fitted coefficient magnitudes and imposes token-level penalties. This enables PiT-PO to generate anisotropic Reynolds stresses whose predictions are closer to direct numerical simulation reference values, reducing non-physical extreme values and improving flow field prediction accuracy, demonstrating the framework's ability to ensure physical consistency while enhancing model performance.
+
+## Framework Diagram
+> ![framework](../images/PiT-PO.png)
+
+**Framework Workflow Description**:
+
+1. Island-based Exploration: Uses a multi-island topology to maintain independent experience buffers. Each island constructs prompts based on context rules and samples a set of equations. Dual-constraint evaluation generates rewards and token penalties, thereby maintaining search diversity and preventing premature convergence.
+2. LLM Evolution during Search: Aggregates trajectory data from all islands, performs policy optimization using the PiT-PO update mechanism, reduces the probability of generating mathematically redundant tokens and physically inconsistent structures by minimizing a loss function, and uses low-rank adaptation to ensure computational efficiency.
+3. Hierarchical Selection and Population Management: Applies a survival-of-the-fittest mechanism to update local buffers, retaining only high-performance candidate equations, while periodically resetting underperforming islands and injecting high-fitness seeds to escape local optima and maintain population quality.
+4. Closed-Loop Reinforcement Cycle: The three stages above form a mutually reinforcing cycle. Island exploration maintains diversity, policy updates consolidate discoveries into model weights, progressively transforming the large language model into a domain-specialized scientific discovery engine.
+
+## Challenges and Limitations of Existing Work
+> 1) Static Generation Limitations of Existing LLM-based Symbolic Regression Methods: The paper points out that current methods like LLM-SR and LaSR primarily treat large language models as static generators, relying on prompt-level verbal guidance to direct evolutionary search. This "frozen" paradigm ignores the opportunity to adapt and enhance the generation capability of the LLM itself based on evaluation signals, preventing the model from internalizing feedback and adjusting generation strategies for specific problems. This leads to inefficient search and difficulty in dynamically integrating domain knowledge.
+>
+> 2) Lack of Physical Relevance and Scientific Validity: Existing methods typically operate in a physics-agnostic manner, prioritizing syntactic correctness over physical validity. Without strict constraints, LLMs often generate equations that numerically fit data but violate fundamental physical principles, making them prone to overfitting and unusable in practice. For example, in turbulence modeling, this can produce non-physical stress predictions or violate boundary conditions.
+>
+> 3) Coarse-Grained Rewards and Redundant Structure Issues: Reinforcement learning-based methods like GRPO assign a uniform scalar reward to the entire generated sequence. This coarse-grained treatment treats effective terms and redundant terms indiscriminately. This limits the model's ability to distinguish mathematically redundant structures, leading to search spaces containing unnecessarily complex terms and hindering the goal of discovering concise, interpretable equations. The paper addresses this limitation by introducing fine-grained token-level regularization.
+
+## Key Points of the Method Section
+> 1) Dual-Constraint Learning Signal System: The core of the PiT-PO framework is a reward system driven by physical and theoretical constraints. Physical constraints are divided into two levels: general-level constraints (e.g., dimensional homogeneity and differentiability) ensure fundamental physical properties across disciplines; domain-specific constraints (e.g., realizability, boundary condition consistency, asymptotic scaling, and energy consistency in turbulence modeling) inject expert knowledge as inductive biases. Theoretical constraints are based on the support exclusion theorem, which identifies mathematically redundant terms (i.e., terms not in the true support set) by analyzing fitted coefficient magnitudes and converts them into token-level penalties. This suppresses redundant structures by penalizing terms with smaller coefficients, formulated as a logarithmic-scale penalty to impose stronger penalties on smaller coefficients. The dual constraints jointly guide the search towards scientifically valid and structurally concise equations.
+>
+> 2) Token-Aware Policy Update Mechanism: PiT-PO improves the coarse-grained advantage estimation of standard GRPO, achieving fine-grained learning from sequence-level scoring to token-level credit assignment. The global reward combines fitting accuracy (using normalized log mean squared error), complexity penalty (based on abstract syntax tree node count), and gated physics penalty (activating physical constraints only after a candidate equation reaches a baseline fitting accuracy threshold to allow early free exploration). Token-aware advantage synthesizes the global reward with token-level penalties, where the global part normalizes group statistics to reinforce multi-objective criteria, and the local part specifically penalizes redundant tokens. This creates a dual-pressure optimization landscape: the global reward guides the policy towards physically consistent and accurate equations, while the local penalty precisely excises redundant terms, ensuring the output aligns with sparse underlying physical laws rather than merely overfitting numerical data.
+>
+> 3) Overall Training Procedure and Algorithm Implementation: The framework orchestrates a closed-loop evolutionary reinforcement learning cycle comprising three stages: island-based exploration uses a multi-island topology to maintain independent buffers, enforcing search diversity; LLM evolution during search aggregates trajectory data, performs policy optimization using PiT-PO updates, and ensures computational efficiency via low-rank adaptation; hierarchical selection applies a survival-of-the-fittest mechanism to update the population and reset underperforming islands. Algorithm 1 details this procedure, including prompt construction, dual-constraint evaluation, and policy update steps. This cycle establishes a mutually reinforcing mechanism where exploration maintains diversity, policy updates consolidate discoveries into model weights, progressively transforming the large language model into a domain-specialized scientific discovery engine, effectively addressing the limitations of static generation and physics agnosticism.
+
+## Most Impressive Point
+> The most impressive point is the introduction of the support exclusion theorem and its application in token-level regularization. Through rigorous mathematical formalization, this theorem identifies mathematically redundant terms based on fitted coefficient magnitudes and translates this into fine-grained token penalties. This not only provides a theoretical guarantee to distinguish effective terms from redundant ones but also directly guides the large language model to reduce the probability of generating redundant tokens via the reinforcement learning framework, achieving a transition from coarse-grained sequence rewards to precise token-level credit assignment, significantly enhancing the structural conciseness and scientific consistency of the equations.
+
+## Inspiration for Us
+> The inspiration for us lies in the paradigm shift of evolving large language models from static generators to adaptive generators. Through in-search fine-tuning and reinforcement learning, the model can internalize feedback and dynamically adjust generation strategies. This can be extended to other scientific discovery tasks that require combining prior knowledge and data-driven approaches. Furthermore, the dual-constraint mechanism demonstrates how to effectively integrate domain-specific knowledge (e.g., physical constraints) and general optimization objectives, providing a methodological reference for building more reliable and interpretable AI systems.
+
+## Ease of Idea Generation
+> The idea has a certain degree of difficulty, as it requires a deep understanding of the intersection of symbolic regression, large language model fine-tuning, and reinforcement learning. Translating the support exclusion theorem into token-level penalties and designing hierarchical physical constraints with a gating mechanism reflects profound insight into the problem's essence and algorithmic details, and is not an obvious simple combination.
+
+## Novelty
+> It has high novelty. The paper is the first to propose evolving large language models into adaptive generators through policy optimization and introducing the support exclusion theorem for token-level regularization, which is novel in the field of symbolic regression. It surpasses existing methods that rely solely on prompt guidance, achieving dynamic adaptation through parametric learning and opening a new direction for LLM-based scientific discovery.
+
+## Relevance to Current Hot Topics
+> It belongs to current hot topics. The application of large language models in scientific discovery is a frontier area in AI and interdisciplinary research. Symbolic regression, as a key task for interpretable AI, also receives significant attention. The paper combines both, introduces reinforcement learning and physics-informed constraints, and aligns with the research trends of AI for Science and trustworthy AI, possessing clear hot-topic attributes.
+
+## Other Points to Add (Optional)
+> The experimental section demonstrates the superior performance of PiT-PO on multiple benchmarks, including LLM-SR Suite and LLM-SRBench, achieving state-of-the-art results in both accuracy and symbolic precision.
+>
+> The paper also validates the robustness of the framework on resource-constrained small models, such as using a quantized Llama-8B, indicating its feasibility for practical deployment.
+>
+> The appendix provides detailed proofs of the support exclusion theorem and additional experimental analyses, enhancing the theoretical rigor and empirical reliability of the method.
+
+## Connections to Other Papers (Optional)
+> The paper is directly related to LLM-based symbolic regression methods like LLM-SR and LaSR, which use large language models as static generators. Simultaneously, it draws on the GRPO reinforcement learning algorithm but improves it with a token-aware mechanism. Furthermore, it compares with genetic programming methods like PySR and neural network methods like uDSR, highlighting the advantages of adaptive generation.
+
+## Remaining Limitations (Future Work)
+> Limitations of the paper include potentially high computational cost, as in-search fine-tuning requires additional training iterations; the support exclusion theorem relies on assumptions about coefficient bounds, which may be difficult to estimate precisely in practice; the framework primarily focuses on physical constraints, and future work could extend to specific constraints in other domains like biology or chemistry. Future work may include further optimizing computational efficiency, exploring the integration of broader theoretical constraints, and applying the method to more real-world scientific discovery problems.

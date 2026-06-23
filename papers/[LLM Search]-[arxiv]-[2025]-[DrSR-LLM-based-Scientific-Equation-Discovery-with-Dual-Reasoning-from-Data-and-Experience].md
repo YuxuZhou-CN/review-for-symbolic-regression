@@ -1,0 +1,56 @@
+# [Large Language Models Improve Search Algorithms] - [arxiv] - [2025] - [DrSR: LLM based Scientific Equation Discovery with Dual Reasoning from Data and Experience]
+
+*Paper download link: [https://arxiv.org/abs/2506.04282](https://arxiv.org/abs/2506.04282)*
+
+*Code open source: [No code](https://github.com/)*
+
+## One-sentence Summary
+> DrSR, through a dual-path reasoning mechanism of "data-driven insight generation" and "experience-driven strategy summarization," empowers large language models to analyze data, reflect on successes and failures, and optimize models like a scientist, thereby achieving scientific equation discovery.
+
+## One-sentence Summary of Innovation
+> Proposes a dual-path reasoning framework: data insight extraction of structural features + experience reflection to build an idea library, forming an "analyze-generate-review" closed-loop iteration, significantly improving the accuracy, generalization ability, and search efficiency of symbolic regression.
+
+## Example Illustrating the Innovation
+> Taking nonlinear damped oscillation system modeling as an example, DrSR generates an expression of the form 0.8sin(x) - 0.5xv - 0.5v³ - 0.2x³ (error reduced to 10^-5 level) after only 1000 iterations, while the baseline LLM-SR can only generate a suboptimal equation after 2000 iterations, demonstrating the advantage of "directional" exploration.
+
+## Framework Diagram
+> ![framework](../images/drsr.png)
+
+**Framework Workflow Description**:
+
+1. **Data Analysis Module**: A structure-insight LLM analyzes mapping relationships between variables (monotonicity, nonlinearity, correlation) and locates "unfitted" data segments based on residuals.
+
+2. **Experience Summarization Module**: Classifies equation results into "better/worse/not executable" categories. An experience-based LLM reflects and stores them as ideas in a knowledge base.
+
+3. **Equation Generation Module**: A master LLM integrates the problem description, data analysis conclusions, and idea library experience to generate an equation skeleton. The BFGS optimizer fits the parameters before proceeding to the next cycle.
+
+## Challenges Addressed and Limitations of Existing Work
+> Existing LLM-based symbolic regression methods (e.g., LLM-SR) overly rely on the model's internal priors, lacking explicit understanding of the current data and systematic reflection on failed results. This leads to "blind guessing" in equation search, limiting efficiency and robustness.
+
+## Most Impressive Point
+> The collaborative design of three "virtual scientists" (a data scientist responsible for discerning variable relationships, a theoretical scientist responsible for summarizing failure lessons and successful experiences, and an experimental scientist responsible for testing hypotheses and optimizing models) introduces expert collaborative thinking into the symbolic regression framework.
+
+## Inspiration for Us
+> The dual reasoning mechanism of data-driven and experience-driven approaches can be applied to other scientific discovery tasks; the concept of an idea library can be transferred to build domain-specific experience pools; the multi-role collaborative framework design provides a new paradigm for LLM applications in complex tasks.
+
+## Is the Idea Easy to Conceive?
+> **The innovation is clear and verifiable**: The concept of dual-path reasoning is intuitive and easy to understand, but the specific implementation (how to design effective feedback classification, how to build a high-quality idea library) requires deep thought; the ablation study is well-designed, verifying that both mechanisms are indispensable.
+
+## Is it Groundbreaking?
+> **It is groundbreaking**: It is the first to integrate "data understanding + experience reflection" into a closed-loop search framework, proposing an iterative modeling paradigm that mimics a scientist's research thinking, rather than simply using LLMs as equation generators.
+
+## Is it a Hot Topic?
+> **It is a hot topic**: LLMs for scientific discovery (AI4Science) is a current research hotspot, and the combination of symbolic regression and LLMs is particularly noteworthy (e.g., LLM-SR, LaSR, DrSR constitute the main works in this direction).
+
+## Other Points to Add (Optional)
+> DrSR has been integrated into the ScienceOne platform and has good model compatibility (does not rely on a specific LLM). Experiments have been validated on interdisciplinary datasets including physics, chemistry, biology, and materials science, covering a wide range.
+
+## Connections to Other Papers (Optional)
+> - Complementary to LLM-SR: LLM-SR emphasizes "program representation + experience pool," while DrSR emphasizes "data understanding + experience reflection."
+> - Complementary to LaSR: LaSR uses a concept library to connect search "islands," while DrSR uses dual-path reasoning to enhance data perception and strategy learning.
+> - Potential combination: LaSR's concept abstraction + DrSR's data insight + LLM-SR's program representation could form a stronger framework.
+
+## Remaining Limitations (Future Work)
+> 1. Output fluctuation: The inherent randomness of LLM generation leads to structural redundancy or complex expressions in some equations.
+> 2. Limited modality: Currently only supports structured numerical data, not multi-modal inputs like images or charts.
+> 3. The mechanism for long-term experience accumulation is not yet fully developed, and cross-task reasoning ability needs improvement.
