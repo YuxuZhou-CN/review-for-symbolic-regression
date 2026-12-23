@@ -1,96 +1,105 @@
-# [Direction] - [Venue / Journal] - [Year] - [Paper Title]
+# Writing a paper note
 
-> Notes:
-> 1. Keep the first heading consistent with the file name whenever possible.
-> 2. Recommended file name format:
->    `[Direction]-[Venue]-[Year]-[Paper-Title].md`
-> 3. Use one of the existing English directions when possible:
->    - Traditional SR
->    - LLM Priors
->    - LLM Search
->    - LLM Tool Use
->    - LLM SR Benchmarks
->    - LLM SR Applications
->    - LLM Search and Priors
-> 4. If a paper belongs to multiple directions, use `and` in the direction name.
-> 5. If a figure is needed, place it in the repository-level `images/` folder and reference it with a relative path, for example:
->    `![framework](../images/example.png)`
+Copy the **contents** of the block below to `papers/<id>.md`, not the surrounding instructions. Replace example values and omit unused sections. Use an author or method slug that remains stable across revisions. The front matter is authoritative; the H1 must reproduce the title. Quote strings that YAML could interpret as numbers, dates or booleans.
 
-*Paper download link: [paper link](paper link)*
+```markdown
+---
+id: replace-with-stable-id
+title: "Official Paper Title"
+authors: []
+publication_year: null
+venue: arXiv
+status: preprint
+paper_type: method
+primary_category: search
+tags: [symbolic-regression, genetic-programming]
+llm_roles: []
+arxiv: null
+preprint_year: null
+revised: null
+doi: null
+paper_url: null
+code_url: null
+dataset_url: null
+---
 
-*Code open source: [code link, or write "not open-sourced" / "to be confirmed"](code link)*
+# Official Paper Title
 
-## One-sentence Summary
-> Summarize what the paper mainly does in one sentence.
+## 1. Overview
 
-## One-sentence Summary of Innovation
-> Summarize the paper's core contribution compared with prior work.
+What is the input, what is returned, and what distinguishes the method?
 
-## Example Illustrating the Innovation
-> Use a concrete example to explain why the method is distinctive or what it improves over existing methods.
+## 2. Research Problem
 
-## Framework Diagram
-> ![framework](../images/example.png)
+State the target, allowable operators, input domain and assumptions.
 
-**Framework Workflow Description**:
+## 3. Main Contributions
 
-1. **Step 1**: Clarify the input, such as data, task descriptions, existing expressions, or external knowledge.
-2. **Step 2**: Explain how the core modules work, such as search, generation, optimization, filtering, or reasoning.
-3. **Step 3**: Clarify the output, such as the final expression, candidate formula set, or evaluation result.
+Describe the authors' claims and identify the relevant baseline.
 
-> If the paper does not have a suitable figure, this section can be described in text only.
+## 4. Methodology
 
-## Challenges and Limitations of Existing Work
-> Briefly explain:
-> - What key problem this paper aims to solve.
-> - What limitations the authors identify in existing methods.
+### 4.1 Problem Formulation
 
-## Key Points of the Method Section
-> Organize this section around the main method proposed in the paper.
+Distinguish the structure from fitted constants, for example $y_i=f(x_i;\theta)+\epsilon_i$.
 
-> For a **method paper**:
-> - Describe the method pipeline by module.
-> - Break down the key technical components.
-> - Analyze the search strategy, prior integration, optimization, or evaluation mechanism.
+### 4.2 Expression Representation
 
-> For a **survey paper**:
-> - Summarize the taxonomy proposed by the authors.
-> - Highlight how the paper organizes the method landscape.
+Describe the encoding, normalizations and equivalence relation, if any.
 
-> If the method is simple, a concise paragraph is enough.
+### 4.3 Search or Learning Strategy
 
-## Most Impressive Point
-> Write down the most memorable point of the paper. Be specific.
+Describe proposal, objective, feedback and stopping rules.
 
-## Inspiration for Our Work
-> Describe what this paper suggests for our own research.
+### 4.4 Parameter Optimization
 
-## Is the Idea Easy to Conceive?
-> Analyze whether the idea is straightforward or difficult to come up with.
+Identify the optimizer, initialization, constraints and restarts.
 
-## Is It Pioneering?
-> Classify the paper as one of the following and briefly justify the choice:
-> - Pioneering work
-> - Incremental improvement
-> - System integration
-> - Benchmark / survey work
+### 4.5 Prior Knowledge and Constraints
 
-## Is It a Hot Topic?
-> Judge whether the paper belongs to a current research trend, and specify the corresponding trend.
+Explain what is supplied, learned or checked. Note where constraints may exclude the target.
 
-## Other Notes (Optional)
-> Add details that are worth recording but do not fit naturally above, such as:
-> - Dataset characteristics
-> - Special experimental settings
-> - Evaluation metrics
-> - Open-source status
-> - Reproduction challenges
+## 5. Illustrative Example
 
-## Connections to Other Papers (Optional)
-> Explain:
-> - Which paper is most closely related.
-> - Which paper is complementary.
-> - Which papers can be connected into the same research line.
+Label a worked example as adapted from the paper or constructed by the group.
 
-## Limitations and Future Work
-> Summarize the limitations of the paper and possible future directions.
+## 6. Theoretical Analysis
+
+Give the theorem number, assumptions, conclusion and limits. Separate any additional derivation.
+
+## 7. Experimental Results
+
+Identify the version, dataset, split, baselines, budget, metric, variability and table or figure.
+
+## 8. Limitations
+
+Separate limitations stated by the authors from your own interpretation.
+
+## 9. Relationship to Other Work
+
+Link adjacent notes and explain one relevant difference.
+
+## 10. Research Notes and Open Questions
+
+Record falsifiable follow-up questions or proposed controls.
+```
+
+## Metadata conventions
+
+- Supply an HTTP(S) paper URL and at least one year. Prefer proceedings or a publisher landing page. Use `conference`, `journal` or `workshop` with a publication year. Spell out the workshop in the venue. For `preprint`, supply the first posting year; for `submission`, add `submission_year` if needed. Neither implies acceptance.
+- List authors in publication order. Use `[]` when unavailable. Record a bare publication DOI, a quoted versionless arXiv number and the latest verified **preprint revision** as `"YYYY-MM-DD"` or `null`. Do not use an arXiv DOI as a second publication.
+- Choose a [primary topic](README.md#taxonomy) and one type: `method`, `benchmark`, `survey`, `theory`, `analysis` or `software`. Use lowercase hyphenated tags. Record explicit LLM roles such as `generator`, `prior`, `agent`, `judge` or `evaluated-system`; retrieval or a Transformer alone is insufficient.
+- Use separate URLs for implementation and data. Optional fields: `project_url` (project page), `source_url` (paper materials) and `pretraining_url` (upstream training). Use `null` for unverified links. No placeholder hosts.
+- Reference an existing figure with `![Description](../images/file.png)`. Credit the source, version, figure number and adaptations. For a group diagram, say so. Verify reuse terms.
+- Use GitHub math delimiters `$...$` and `$$...$$`. State domains, especially for inverses, division, logarithms and radicals.
+
+## Alternative outlines
+
+Replace the method outline rather than filling irrelevant sections.
+
+| Type | Suggested sections | Critical checks |
+| --- | --- | --- |
+| Benchmark | Scope → Construction → Splits → Evaluation → Baselines → Findings → Threats to validity | Leakage, test isolation, denominators, seeds, judge calibration, symbolic vs numerical criteria |
+| Survey | Scope → Inclusion criteria → Taxonomy → Evidence synthesis → Gaps → Reading notes | Search dates, coverage bias, whether comparisons use common settings |
+| Theory | Definitions → Assumptions → Main result → Proof outline → Counterexamples → Implications | Quantifiers, domains, complexity model, what is not proved |
+| Analysis or software | Question → Design or interface → Evidence → Failure cases → Reproduction notes | Versions, dependencies, computational costs, applicability |

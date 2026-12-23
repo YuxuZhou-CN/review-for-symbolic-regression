@@ -1,162 +1,112 @@
-import re
-from pathlib import Path
+"""Render deterministic topic and cross-cutting views from validated notes."""
+
+from collections import Counter
 from urllib.parse import quote
 
+from catalog import CATEGORIES, display_year
 
-PAPER_DIR = Path("papers")
-README_PATH = Path("README.md")
-
-TITLE_PATTERN = re.compile(r"^\[([^\]]+)\]\s*-\s*\[([^\]]+)\]\s*-\s*\[([^\]]+)\]\s*-\s*\[(.+)\]$")
-FILENAME_PATTERN = re.compile(r"^\[([^\]]+)\]-\[([^\]]+)\]-\[([^\]]+)\]-\[(.+)\]\.md$")
-
-SECTION_ORDER = [
-    "Traditional SR",
-    "LLM Priors",
-    "LLM Search",
-    "LLM Tool Use",
-    "LLM SR Benchmarks",
-    "LLM SR Applications",
-    "LLM Search and Priors",
-]
+START = "<!-- catalog:start -->"
+END = "<!-- catalog:end -->"
 
 
-def slugify_heading(text: str) -> str:
-    return re.sub(r"[^a-z0-9 -]", "", text.lower()).replace(" ", "-")
+def cell(text):
+    return text.replace("|", "\\|").replace("[", "\\[").replace("]", "\\]")
 
 
-def markdown_link_path(path: Path) -> str:
-    return quote(path.as_posix(), safe="/-._")
+def link(label, url):
+    if not url:
+        return "-"
+    return f"[{cell(label)}]({url.replace('(', '%28').replace(')', '%29')})"
 
 
-def extract_first_heading(content: str) -> str | None:
-    for line in content.splitlines():
-        stripped = line.strip()
-        if stripped:
-            return stripped.lstrip("#").strip() if stripped.startswith("#") else stripped
-    return None
-
-
-def parse_metadata(path: Path) -> dict | None:
-    content = path.read_text(encoding="utf-8")
-
-    match = FILENAME_PATTERN.match(path.name)
-    if not match:
-        heading = extract_first_heading(content)
-        match = TITLE_PATTERN.match(heading or "")
-    if not match:
-        return None
-
-    direction, venue, year, title = match.groups()
-    return {
-        "direction": direction,
-        "venue": venue,
-        "year": year,
-        "title": title.replace(" ", "-"),
-        "paper_url": extract_labeled_link(content, "paper"),
-        "code_url": extract_labeled_link(content, "code"),
-        "filename": path.name,
-    }
-
-
-def extract_labeled_link(content: str, label_keyword: str) -> str | None:
-    for line in content.splitlines()[:20]:
-        if label_keyword.lower() not in line.lower():
-            continue
-        match = re.search(r"\]\(([^)]+)\)", line)
-        if match:
-            return match.group(1)
-    return None
-
-
-def build_table_row(item: dict) -> str:
-    paper_link = f"[Paper]({item['paper_url']})" if item.get("paper_url") else "-"
-    code_link = f"[Code]({item['code_url']})" if item.get("code_url") else "-"
-    note_path = markdown_link_path(PAPER_DIR / item["filename"])
-    note_link = f"[Note]({note_path})"
-    return f"| {item['year']} | {item['venue']} | {item['title']} | {paper_link} | {note_link} | {code_link} |"
-
-
-def build_readme(items: list[dict]) -> str:
-    sections = {name: [] for name in SECTION_ORDER}
-    for item in items:
-        sections.setdefault(item["direction"], []).append(item)
-
+def statistics(papers):
+    counts = Counter(p.meta["primary_category"] for p in papers)
     lines = [
-        '<div align="center">',
+        f"**{len(papers)} unique {'paper' if len(papers) == 1 else 'papers'}** · "
+        f"{sum(bool(p.meta['code_url']) for p in papers)} with code links · "
+        f"{sum(bool(p.meta['dataset_url']) for p in papers)} with data links.",
         "",
-        "# LLM for Symbolic Regression",
-        "",
-        "[![Awesome](https://img.shields.io/badge/Awesome-0066CC?style=for-the-badge&logo=awesome-lists&logoColor=white)](https://github.com/sindresorhus/awesome)",
-        "[![License](https://img.shields.io/badge/License-Apache%202.0-red?style=for-the-badge&logo=apache&logoColor=white)](http://www.apache.org/licenses/LICENSE-2.0)",
-        "",
-        "</div>",
-        "",
-        "## Table of Contents",
-        "",
+        "| Primary topic | Papers |",
+        "| --- | ---: |",
     ]
+    for key, name in CATEGORIES.items():
+        slug = name.lower().replace(",", "").replace(" ", "-")
+        lines.append(f"| [{name}](#{slug}) | {counts[key]} |")
+    return lines
 
-    active_sections = [name for name in SECTION_ORDER if sections.get(name)]
-    active_sections.extend(sorted(name for name in sections if name not in SECTION_ORDER and sections[name]))
-    for section in active_sections:
-        lines.append(f"- [{section}](#{slugify_heading(section)})")
 
-    lines.extend(["", "---", ""])
+def table(papers, root, *, roles=False):
+    if not papers:
+        return ["No entries yet."]
+    column = "LLM role" if roles else "Method / Tags"
+    lines = [
+        f"| Year | Venue | Paper | {column} | Note | Code | Data |",
+        "| ---: | --- | --- | --- | --- | --- | --- |",
+    ]
+    for paper in papers:
+        m = paper.meta
+        path = quote(paper.path.relative_to(root).as_posix())
+        venue = m["venue"]
+        if m["status"] == "submission":
+            venue += " (submission)"
+        tags = m["llm_roles" if roles else "tags"]
+        cells = [
+            str(display_year(m)),
+            cell(venue),
+            link(m["title"], m["paper_url"]),
+            ", ".join(tags),
+            link("Note", path),
+            link("Code", m["code_url"]),
+            link("Data", m["dataset_url"]),
+        ]
+        lines.append("| " + " | ".join(cells) + " |")
+    return lines
 
-    for section in active_sections:
-        lines.extend(
-            [
-                f"## {section}",
-                "",
-                "| Year | Venue / Journal | Paper | Link | Note | Code |",
-                "| --- | --- | --- | --- | --- | --- |",
-            ]
-        )
-        section_items = sorted(
-            sections[section],
-            key=lambda item: (item["year"], item["venue"], item["title"]),
-            reverse=True,
-        )
-        lines.extend(build_table_row(item) for item in section_items)
-        lines.extend(["| - | - | - | - | - | - |", "", "---", ""])
 
+def render(papers, root):
+    lines = ["## Paper Statistics", "", *statistics(papers), "", "## Paper Index by Research Topic"]
+    for key, name in CATEGORIES.items():
+        selected = [p for p in papers if p.meta["primary_category"] == key]
+        lines.extend(["", f"### {name}", "", *table(selected, root)])
+    llm = [p for p in papers if p.meta["llm_roles"] and p.meta["primary_category"] != "related"]
+    data = [p for p in papers if p.meta["dataset_url"] or p.meta["paper_type"] == "benchmark"]
     lines.extend(
         [
-            "## Repository Structure",
             "",
-            "```text",
-            "review-for-symbolic-regression/",
-            "|-- images/             # Figures used by paper notes",
-            "|-- papers/             # English paper notes",
-            "|-- Example.md          # Paper note template",
-            "|-- README.md           # English index",
-            "```",
+            "## LLM for Symbolic Regression",
             "",
+            "Roles refer to the discovery or evaluation protocol, including explicitly labeled vision-language generation. General-purpose "
+            "LLM frameworks are listed under Related Work.",
+            "",
+            *table(llm, root, roles=True),
+            "",
+            "## Benchmarks and Datasets",
+            "",
+            "Benchmark papers and other studies with linked data. A data directory "
+            "may contain only the examples used by that study.",
+            "",
+            *table(data, root),
         ]
     )
-    return "\n".join(lines).rstrip() + "\n"
+    return "\n".join(lines)
 
 
-def main() -> int:
-    if not PAPER_DIR.exists():
-        raise SystemExit(f"Directory not found: {PAPER_DIR}")
-
-    items = []
-    skipped = []
-    for path in sorted(PAPER_DIR.glob("*.md")):
-        metadata = parse_metadata(path)
-        if metadata is None:
-            skipped.append(path.name)
-            continue
-        items.append(metadata)
-
-    README_PATH.write_text(build_readme(items), encoding="utf-8")
-    print(f"Generated {README_PATH} with {len(items)} papers.")
-    if skipped:
-        print("Skipped files:")
-        for name in skipped:
-            print(f"  - {name}")
-    return 0
+def update_section(current, papers, root):
+    if current.count(START) != 1 or current.count(END) != 1 or current.index(END) < current.index(START):
+        raise ValueError("README requires one ordered pair of catalog markers")
+    return (
+        current.split(START)[0]
+        + START
+        + "\n\n"
+        + render(papers, root)
+        + "\n\n"
+        + END
+        + current.split(END)[1]
+    )
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import sys
+    from main import main
+
+    raise SystemExit(main(sys.argv[1:] or ["--all"]))

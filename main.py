@@ -1,182 +1,79 @@
+"""Maintain the symbolic regression bibliography from the repository root."""
+
 import argparse
-import re
-import sys
 from pathlib import Path
-from typing import Optional
+import sys
+from tempfile import NamedTemporaryFile
 
-import generate_readme_en
-
-
-PAPER_DIR = Path("papers")
-README_PATH = Path("README.md")
-
-FILENAME_PATTERN = re.compile(r"^\[([^\]]+)\]-\[([^\]]+)\]-\[(\d{4})\]-\[([^\]]+)\]\.md$")
-TITLE_LINE_PATTERN = re.compile(r"^\[([^\]]+)\]\s*-\s*\[([^\]]+)\]\s*-\s*\[(\d{4})\]\s*-\s*\[([^\]]+)\]$")
+from catalog import check_links, load_catalog
+from generate_readme_en import statistics, update_section
 
 
-def parse_title_line(content: str) -> Optional[dict]:
-    for line in content.splitlines():
-        stripped = line.strip()
-        if not stripped:
-            continue
-        if stripped.startswith("#"):
-            stripped = stripped.lstrip("#").strip()
-        match = TITLE_LINE_PATTERN.match(stripped)
-        if not match:
-            return None
-        direction, venue, year, title = match.groups()
-        return {
-            "direction": direction,
-            "venue": venue,
-            "year": year,
-            "title": title,
-        }
-    return None
-
-
-def parse_filename(filename: str) -> Optional[dict]:
-    match = FILENAME_PATTERN.match(filename)
-    if not match:
-        return None
-    direction, venue, year, title = match.groups()
-    return {
-        "direction": direction,
-        "venue": venue,
-        "year": year,
-        "title": title,
-    }
-
-
-def sanitize_piece(value: str, *, preserve_spaces: bool = False) -> str:
-    value = value.strip()
-    value = re.sub(r'[\\/:*?"<>|\r\n]+', "-", value)
-    if not preserve_spaces:
-        value = re.sub(r"\s+", "-", value)
-    value = re.sub(r"-{2,}", "-", value).strip("-")
-    return value or "unknown"
-
-
-def expected_filename(metadata: dict) -> str:
-    direction = sanitize_piece(metadata["direction"], preserve_spaces=True)
-    venue = sanitize_piece(metadata["venue"])
-    year = sanitize_piece(metadata["year"])
-    title = sanitize_piece(metadata["title"])
-    return f"[{direction}]-[{venue}]-[{year}]-[{title}].md"
-
-
-def parse_paper(path: Path) -> Optional[dict]:
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--all", "-a", action="store_true", help="Regenerate the marked README section.")
+    action.add_argument("--paper", "-p", type=Path, help="Check this note and rebuild the full index.")
+    action.add_argument(
+        "--check", "-c", action="store_true", help="Check notes, links and README freshness."
+    )
+    action.add_argument(
+        "--check-links", action="store_true", help="Check local links and URL syntax offline."
+    )
+    action.add_argument("--stats", action="store_true", help="Count unique papers.")
+    action.add_argument(
+        "--rename", "-r", action="store_true", help="Audit stable names; never rename by category."
+    )
+    parser.add_argument(
+        "--dry-run", "-n", action="store_true", help="Preview generation without writing."
+    )
+    parser.add_argument(
+        "--force", "-f", action="store_true", help="Compatibility flag; never bypass validation."
+    )
+    args = parser.parse_args(argv)
+    if not any(vars(args).values()):
+        parser.print_help()
+        return 0
+    root = Path.cwd()
     try:
-        content = path.read_text(encoding="utf-8")
-    except OSError as exc:
-        raise RuntimeError(f"Failed to read {path}: {exc}") from exc
-
-    metadata = parse_filename(path.name) or parse_title_line(content)
-    if metadata is None:
-        return None
-    metadata["filename"] = path.name
-    return metadata
-
-
-def rename_papers(*, dry_run: bool = False, force: bool = False) -> tuple[int, int, int]:
-    if not PAPER_DIR.exists():
-        print(f"Directory does not exist: {PAPER_DIR}")
-        return 0, 0, 1
-
-    renamed = 0
-    skipped = 0
-    errors = 0
-    for path in sorted(PAPER_DIR.glob("*.md")):
-        try:
-            metadata = parse_paper(path)
-            if metadata is None:
-                print(f"Could not parse title, skipped: {path.name}")
-                skipped += 1
-                continue
-
-            new_name = expected_filename(metadata)
-            new_path = path.with_name(new_name)
-            if path.name == new_name:
-                if force:
-                    print(f"Already standard: {path.name}")
-                else:
-                    print(f"Standard file name, skipped: {path.name}")
-                skipped += 1
-                continue
-
-            if new_path.exists():
-                print(f"Target already exists, skipped: {path.name} -> {new_name}")
-                skipped += 1
-                continue
-
-            if dry_run:
-                print(f"[DRY RUN] Rename: {path.name} -> {new_name}")
-            else:
-                path.rename(new_path)
-                print(f"Renamed: {path.name} -> {new_name}")
-            renamed += 1
-        except Exception as exc:
-            print(f"Failed to process {path.name}: {exc}")
-            errors += 1
-
-    print(f"\nSummary: renamed {renamed}, skipped {skipped}, errors {errors}")
-    return renamed, skipped, errors
-
-
-def check_papers() -> int:
-    if not PAPER_DIR.exists():
-        print(f"Directory does not exist: {PAPER_DIR}")
+        papers = load_catalog(root)
+        if args.stats:
+            print("\n".join(statistics(papers)))
+            return 0
+        if args.paper and args.paper.resolve() not in {p.path.resolve() for p in papers}:
+            raise ValueError(f"not a catalog note: {args.paper}")
+        if args.rename:
+            for paper in papers:
+                if paper.path.stem != paper.meta["id"]:
+                    print(f"Noncanonical name: {paper.path.name} (id: {paper.meta['id']})")
+            print("Names are stable; no files renamed.")
+            return 0
+        path = root / "README.md"
+        current = path.read_text(encoding="utf-8")
+        if args.check_links:
+            check_links(root, papers, current)
+            print(f"Offline links OK: {len(papers)} papers.")
+            return 0
+        updated = update_section(current, papers, root)
+        check_links(root, papers, current if args.check else updated)
+        if current == updated:
+            print(f"Up to date: {len(papers)} papers.")
+        elif args.check:
+            raise ValueError("README is stale; run python main.py --all")
+        elif args.dry_run:
+            print(f"Would update README.md: {len(papers)} papers.")
+        elif args.all or args.paper:
+            with NamedTemporaryFile(
+                "w", encoding="utf-8", newline="\n", dir=root, delete=False, suffix=".tmp"
+            ) as output:
+                output.write(updated)
+            Path(output.name).replace(path)
+            print(f"Updated README.md: {len(papers)} papers.")
+        else:
+            parser.print_help()
+    except (ValueError, OSError) as exc:
+        print(exc, file=sys.stderr)
         return 1
-
-    invalid = 0
-    for path in sorted(PAPER_DIR.glob("*.md")):
-        metadata = parse_paper(path)
-        if metadata is None:
-            print(f"[invalid] {path.name}")
-            invalid += 1
-    if invalid == 0:
-        print("All paper notes can be parsed.")
-    else:
-        print(f"Invalid paper notes: {invalid}")
-    return 1 if invalid else 0
-
-
-def update_readme() -> int:
-    return generate_readme_en.main()
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Maintain the English paper index.")
-    parser.add_argument("--paper", "-p", help="Parse one paper note and regenerate README.md.")
-    parser.add_argument("--all", "-a", action="store_true", help="Regenerate README.md from all papers.")
-    parser.add_argument("--force", "-f", action="store_true", help="Keep compatibility with the previous workflow.")
-    parser.add_argument("--check", "-c", action="store_true", help="Check whether paper notes can be parsed.")
-    parser.add_argument("--rename", "-r", action="store_true", help="Rename paper files according to their first heading.")
-    parser.add_argument("--dry-run", "-n", action="store_true", help="Preview renames without changing files.")
-    args = parser.parse_args()
-
-    if args.rename:
-        _, _, errors = rename_papers(dry_run=args.dry_run, force=args.force)
-        return 1 if errors else 0
-
-    if args.check:
-        return check_papers()
-
-    if args.paper:
-        paper_path = Path(args.paper)
-        if not paper_path.exists():
-            print(f"File does not exist: {paper_path}")
-            return 1
-        metadata = parse_paper(paper_path)
-        if metadata is None:
-            print(f"Could not parse paper note: {paper_path}")
-            return 1
-        print(f"Parsed: {metadata['title']}")
-        return update_readme()
-
-    if args.all:
-        return update_readme()
-
-    parser.print_help()
     return 0
 
 

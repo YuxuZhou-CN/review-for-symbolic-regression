@@ -8,6 +8,17 @@ import urllib.request
 from pathlib import Path
 from typing import Iterable
 
+from catalog import parse_paper, split_note
+
+
+def translation_parts(path: Path) -> tuple[str, str]:
+    """Keep the front matter and official title out of the translation request."""
+    text = path.read_text(encoding="utf-8-sig")
+    parse_paper(path, text)
+    header, body = split_note(text)
+    heading, _, prose = body.lstrip().partition("\n")
+    return header + "\n" + heading + "\n\n", prose.lstrip()
+
 
 DEFAULT_MODEL = "deepseek-v4-flash"
 DEFAULT_BASE_URL = "https://api.deepseek.com"
@@ -201,9 +212,14 @@ def main() -> int:
         if target_path.exists() and not args.force:
             print(f"[skip exists] {target_path}")
             continue
+        if target_path.resolve() == source_path.resolve():
+            print("Refusing to overwrite the source note.", file=sys.stderr)
+            return 1
         planned_outputs.append((source_path, target_path))
 
     if args.dry_run:
+        for source, _ in planned_outputs:
+            translation_parts(source)
         print(f"Model: {args.model}")
         print(f"Base URL: {args.base_url}")
         print(f"Files to translate: {len(planned_outputs)}")
@@ -228,7 +244,7 @@ def main() -> int:
     for index, (source_path, target_path) in enumerate(planned_outputs, start=1):
         print(f"[{index}/{len(planned_outputs)}] {source_path} -> {target_path}")
         try:
-            markdown_text = source_path.read_text(encoding="utf-8")
+            prefix, markdown_text = translation_parts(source_path)
             translated_text = translate_with_retries(
                 api_key=api_key,
                 base_url=args.base_url,
@@ -241,7 +257,9 @@ def main() -> int:
                 retries=args.retries,
                 retry_sleep=args.retry_sleep,
             )
-            write_text_atomic(target_path, translated_text)
+            result = prefix + translated_text
+            parse_paper(target_path, result)
+            write_text_atomic(target_path, result)
             translated += 1
         except Exception as exc:
             failed += 1

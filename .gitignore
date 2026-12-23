@@ -24,3 +24,5 @@ build/
 *.log
 *.pot
 *.mo
+papers_en/
+REFACTOR_REPORT_ZH.md
