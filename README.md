@@ -41,7 +41,7 @@ The cross-cutting tables reuse the same notes. Years refer to publication or wor
 
 ## Paper Statistics
 
-**57 unique papers** · 37 with code links · 9 with data links.
+**57 unique papers** · 38 with code links · 10 with data links.
 
 | Primary topic | Papers |
 | --- | ---: |
@@ -110,7 +110,7 @@ The cross-cutting tables reuse the same notes. Years refer to publication or wor
 
 | Year | Venue | Paper | Method / Tags | Note | Code | Data |
 | ---: | --- | --- | --- | --- | --- | --- |
-| 2025 | OpenReview (submission) | [LLM-based Symbolic Regression with Tool-Augmented Multi-Objective Optimization](https://openreview.net/forum?id=0L4RWQV8Qa) | multi-objective-optimization, tool-use | [Note](papers/tamosr.md) | - | - |
+| 2026 | arXiv | [MOT-SR: Multi-Objective Tool-Augmented Scientific Equation Discovery with Large Language Models](https://arxiv.org/abs/2607.29561) | tamosr, multi-objective-optimization, tool-use, pareto-front | [Note](papers/tamosr.md) | [Code](https://github.com/wswbx/KDD2027-MOT-SR) | [Data](https://github.com/wswbx/KDD2027-MOT-SR/tree/main/data) |
 | 2025 | ICLR | [Symbolic regression via MDLformer-guided search: from minimizing prediction error to minimizing description length](https://proceedings.iclr.cc/paper_files/paper/2025/hash/a402493de088886740b5939f666a6e56-Abstract-Conference.html) | description-length, model-selection | [Note](papers/sr4mdl.md) | [Code](https://github.com/tsinghua-fib-lab/SR4MDL) | - |
 
 ### Benchmarks, Theory and Surveys
@@ -159,13 +159,13 @@ Roles refer to the discovery or evaluation protocol, including explicitly labele
 | 2026 | Scientific Reports | [Knowledge integration for physics-informed symbolic regression using pre-trained large language models](https://doi.org/10.1038/s41598-026-35327-6) | prior | [Note](papers/llm-pisr.md) | [Code](https://github.com/bilgesi/SR-LLM-Integration) | - |
 | 2026 | KDD | [LLM-Based Scientific Equation Discovery via Physics-Informed Token-Regularized Policy Optimization](https://doi.org/10.1145/3770855.3818869) | generator | [Note](papers/pit-po.md) | [Code](https://github.com/CAS-CLab/PiT-PO) | - |
 | 2026 | IEEE Transactions on Evolutionary Computation | [LLM-Meta-SR: In-Context Learning for Evolving Selection Operators in Symbolic Regression](https://doi.org/10.1109/TEVC.2026.3696253) | operator-design | [Note](papers/llm-meta-sr.md) | - | - |
+| 2026 | arXiv | [MOT-SR: Multi-Objective Tool-Augmented Scientific Equation Discovery with Large Language Models](https://arxiv.org/abs/2607.29561) | agent, generator | [Note](papers/tamosr.md) | [Code](https://github.com/wswbx/KDD2027-MOT-SR) | [Data](https://github.com/wswbx/KDD2027-MOT-SR/tree/main/data) |
 | 2026 | ICLR | [NewtonBench: Benchmarking Generalizable Scientific Law Discovery in LLM Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/a0e1c2c40fc245b5fe7251ea33fbb045-Abstract-Conference.html) | agent, evaluated-system, judge | [Note](papers/newtonbench.md) | [Code](https://github.com/HKUST-KnowComp/NewtonBench) | - |
 | 2026 | arXiv | [Prior-Guided Symbolic Regression: Towards Scientific Consistency in Equation Discovery](https://arxiv.org/abs/2602.13021) | prior, generator | [Note](papers/pg-sr.md) | - | - |
 | 2026 | ICLR | [Robust Equation Structure Learning with Adaptive Refinement](https://proceedings.iclr.cc/paper_files/paper/2026/hash/72416ded78a439907ff72165ac9c56e0-Abstract-Conference.html) | generator, prior | [Note](papers/restart.md) | [Code](https://github.com/Liyunlun/restart) | - |
 | 2026 | arXiv | [Think like a Scientist: Physics-guided LLM Agent for Equation Discovery](https://arxiv.org/abs/2602.12259) | agent, prior | [Note](papers/kepleragent.md) | - | - |
 | 2025 | arXiv | [DrSR: LLM based Scientific Equation Discovery with Dual Reasoning from Data and Experience](https://arxiv.org/abs/2506.04282) | generator, critic | [Note](papers/drsr.md) | - | - |
 | 2025 | arXiv | [Finetuning Large Language Model as an Effective Symbolic Regressor](https://arxiv.org/abs/2508.09897) | generator | [Note](papers/symbolic-r1.md) | - | - |
-| 2025 | OpenReview (submission) | [LLM-based Symbolic Regression with Tool-Augmented Multi-Objective Optimization](https://openreview.net/forum?id=0L4RWQV8Qa) | agent, generator | [Note](papers/tamosr.md) | - | - |
 | 2025 | ICLR | [LLM-SR: Scientific Equation Discovery via Programming with Large Language Models](https://proceedings.iclr.cc/paper_files/paper/2025/hash/28df8e730c054c5331855fd4d5403ba9-Abstract-Conference.html) | generator, prior | [Note](papers/llm-sr.md) | [Code](https://github.com/deep-symbolic-mathematics/LLM-SR) | [Data](https://github.com/deep-symbolic-mathematics/LLM-SR/tree/main/data) |
 | 2025 | ICML | [LLM-SRBench: A New Benchmark for Scientific Equation Discovery with Large Language Models](https://proceedings.mlr.press/v267/shojaee25a.html) | evaluated-system, judge | [Note](papers/llm-srbench.md) | [Code](https://github.com/deep-symbolic-mathematics/llm-srbench) | [Data](https://huggingface.co/datasets/nnheui/llm-srbench) |
 | 2025 | arXiv | [Mimicking the Physicist's Eye: A VLM-centric Approach for Physics Formula Discovery](https://arxiv.org/abs/2508.17380) | vision-language-generator | [Note](papers/viper-r1.md) | [Code](https://github.com/Jiaaqiliu/VIPER-R1) | - |
@@ -181,6 +181,7 @@ Benchmark papers and other studies with linked data. A data directory may contai
 | ---: | --- | --- | --- | --- | --- | --- |
 | 2026 | AAAI | [CoEvo: Continual Evolution of Symbolic Solutions Using Large Language Models](https://doi.org/10.1609/aaai.v40i3.37160) | evolutionary-search, knowledge-reuse | [Note](papers/coevo.md) | [Code](https://github.com/pgg3/CoEvo) | [Data](https://github.com/pgg3/CoEvo/tree/master/data) |
 | 2026 | AAAI | [MDBench: Benchmarking Data-Driven Methods for Model Discovery](https://doi.org/10.1609/aaai.v40i24.39056) | benchmark, dynamical-systems | [Note](papers/mdbench.md) | [Code](https://github.com/gryaklab/mdbench) | [Data](https://doi.org/10.5281/zenodo.17611099) |
+| 2026 | arXiv | [MOT-SR: Multi-Objective Tool-Augmented Scientific Equation Discovery with Large Language Models](https://arxiv.org/abs/2607.29561) | tamosr, multi-objective-optimization, tool-use, pareto-front | [Note](papers/tamosr.md) | [Code](https://github.com/wswbx/KDD2027-MOT-SR) | [Data](https://github.com/wswbx/KDD2027-MOT-SR/tree/main/data) |
 | 2026 | ICLR | [NewtonBench: Benchmarking Generalizable Scientific Law Discovery in LLM Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/a0e1c2c40fc245b5fe7251ea33fbb045-Abstract-Conference.html) | benchmark, experimental-design | [Note](papers/newtonbench.md) | [Code](https://github.com/HKUST-KnowComp/NewtonBench) | - |
 | 2025 | Nature Computational Science | [Discovering network dynamics with neural symbolic regression](https://doi.org/10.1038/s43588-025-00893-8) | network-dynamics, tree-search | [Note](papers/nd2.md) | [Code](https://github.com/tsinghua-fib-lab/ND2) | [Data](https://github.com/tsinghua-fib-lab/ND2/tree/main/data) |
 | 2025 | NeurIPS | [Discovering Symbolic Partial Differential Equation by Abductive Learning](https://proceedings.neurips.cc/paper_files/paper/2025/hash/52ec5b595a8cf66afee8cfae352b3c5c-Abstract-Conference.html) | partial-differential-equations, abductive-learning | [Note](papers/abl-pde.md) | [Code](https://github.com/AbductiveLearning/ABL-PDE) | [Data](https://github.com/AbductiveLearning/ABL-PDE/tree/main/data) |
